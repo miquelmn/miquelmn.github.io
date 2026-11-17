@@ -24,3 +24,13 @@
   url: "https://ieeexplore.ieee.org/document/9878449"
   pdf: "https://arxiv.org/pdf/2112.10752"
   presenter: "Francesc Xavier Gaya Morey"
+
+- date: 2026-11-30
+  time: "12:00–12:30"
+  place: "TBD"
+  title: "Attention Is All You Need"
+  authors: "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin"
+  venue: "NIPS 2017"
+  url: "https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html"
+  pdf: "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf"
+  presenter: "Miquel Miró Nicolau"
