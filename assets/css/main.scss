@@ -5,153 +5,673 @@ search: false
 
 @charset "utf-8";
 
+/* ==========================================================================
+   Bauhaus — black & white
+   One typeface (Helvetica), black on white, hairline rules,
+   oversized tight headlines, no colour, no shadows, no rounded corners.
+   Theme overrides must come before the imports.
+   ========================================================================== */
+
+$bw-black: #000000;
+$bw-white: #ffffff;
+$bw-muted: #6b6b6b;   // secondary text (≥ 4.5:1 on white)
+$bw-faint: #f2f2f2;   // image placeholders
+$bw-accent: #e1251b;  // the single accent colour (Bauhaus red); white text on it passes AA
+$bw-rule:  1px solid #000000;
+
+/* one typeface everywhere */
+$helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
+$sans-serif: $helvetica;
+$sans-serif-narrow: $helvetica;
+$serif: $helvetica;
+$global-font-family: $helvetica;
+$header-font-family: $helvetica;
+$caption-font-family: $helvetica;
+
+/* everything black / white / grey */
+$background-color: $bw-white;
+$text-color: $bw-black;
+$muted-text-color: $bw-muted;
+$border-color: $bw-black;
+$form-background-color: $bw-white;
+$footer-background-color: $bw-white;
+$primary-color: $bw-black;
+$success-color: $bw-black;
+$warning-color: $bw-black;
+$danger-color: $bw-black;
+$info-color: $bw-black;
+$link-color: $bw-black;
+$link-color-hover: $bw-black;
+$link-color-visited: $bw-black;
+$masthead-link-color: $bw-black;
+$masthead-link-color-hover: $bw-black;
+$navicon-link-color-hover: $bw-muted;
+
+/* code highlighting in greys (base16 slots) */
+$base00: #f4f4f4; $base01: #e8e8e8; $base02: #d0d0d0; $base03: #6b6b6b;
+$base04: #555555; $base05: #000000; $base06: #000000; $base07: #000000;
+$base08: #000000; $base09: #333333; $base0a: #000000; $base0b: #555555;
+$base0c: #333333; $base0d: #000000; $base0e: #000000; $base0f: #333333;
+
+/* flat geometry */
+$border-radius: 0;
+$box-shadow: none;
+$global-transition: all 0.12s linear;
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+body {
+  -webkit-font-smoothing: antialiased;
+  background: $bw-white;
+  color: $bw-black;
+}
+
+/* brand icons (GitHub, LinkedIn, …) in black instead of their brand colours */
+.social-icons [class*="fa-"],
+.author__urls [class*="fa-"] {
+  color: $bw-black;
+}
+
+::selection {
+  background: $bw-black;
+  color: $bw-white;
+}
+
+/* every image in greyscale */
+img,
+video,
+.page__hero-image,
+.page__hero--overlay {
+  filter: grayscale(100%);
+}
+
+a {
+  color: $bw-black;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+
+  &:hover,
+  &:visited {
+    color: $bw-black;
+  }
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* ==========================================================================
+   Typography — oversized, tight, set solid
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $helvetica;
+  font-weight: 700;
+  color: $bw-black;
+  letter-spacing: -0.02em;
+}
+
+.page__title {
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  margin: 0 0 0.5em;
+}
+
+.page__content {
+  h2 {
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin: 2em 0 0.8em;
+    padding: 0.45em 0 0;
+    border-top: $bw-rule;
+    border-bottom: none;
+  }
+
+  h3 {
+    letter-spacing: -0.02em;
+  }
+
+  p, li {
+    line-height: 1.55;
+  }
+
+  hr {
+    border: none;
+    border-top: $bw-rule;
+  }
+
+  blockquote {
+    border-left: none;
+    border-top: $bw-rule;
+    border-bottom: $bw-rule;
+    padding: 1em 0;
+    font-size: 1.3em;
+    font-style: normal;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+}
+
+/* small uppercase labels used across the site */
+@mixin bw-label {
+  font-size: 0.7rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ==========================================================================
+   Masthead — a strip of ruled cells over a quiet uppercase menu
+   ========================================================================== */
+
+.masthead {
+  box-shadow: none;
+  border-bottom: $bw-rule;
+  background: $bw-white;
+}
+
+.masthead__strip {
+  display: flex;
+  border-bottom: $bw-rule;
+}
+
+.masthead__cell {
+  @include bw-label;
+  display: flex;
+  align-items: center;
+  padding: 0.75em 1.4em;
+  border-right: $bw-rule;
+  white-space: nowrap;
+  color: $bw-black;
+
+  &--title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+
+    &:hover {
+      background: $bw-black;
+      color: $bw-white;
+    }
+  }
+
+  &--fill {
+    flex: 1;
+    border-right: none;
+    padding: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .masthead__cell--side {
+    display: none;
+  }
+}
+
+.masthead__inner-wrap {
+  padding: 0.6em 1em;
+}
+
+.greedy-nav {
+  min-height: 2.2em;
+
+  /* the name already lives in the strip above */
+  .site-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    margin: 0;
+  }
+
+  .visible-links {
+    a {
+      @include bw-label;
+      margin: 0 0 0 2rem;
+      text-decoration: none;
+
+      &::before {
+        height: 1px;
+        bottom: -2px;
+        background: $bw-black;
+      }
+    }
+  }
+
+  .hidden-links {
+    border: $bw-rule;
+    box-shadow: none;
+    border-radius: 0;
+
+    a {
+      @include bw-label;
+      text-decoration: none;
+
+      &:hover {
+        background: $bw-black;
+        color: $bw-white;
+      }
+    }
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.navicon,
+.navicon::before,
+.navicon::after {
+  background: $bw-black !important;
+}
+
+/* ==========================================================================
+   Breadcrumbs & page meta
+   ========================================================================== */
+
+.breadcrumbs {
+  ol {
+    @include bw-label;
+  }
+
+  a {
+    color: $bw-muted;
+    text-decoration: none;
+
+    &:hover {
+      color: $bw-black;
+    }
+  }
+}
+
+.page__meta,
+.page__date,
+.page__taxonomy {
+  @include bw-label;
+  color: $bw-muted;
+}
+
+.page__taxonomy-item {
+  border: $bw-rule;
+  border-radius: 0;
+  color: $bw-black;
+  text-decoration: none;
+
+  &:hover {
+    background: $bw-black;
+    color: $bw-white;
+  }
+}
+
+/* ==========================================================================
+   Author sidebar — square portrait with a red circle
+   ========================================================================== */
+
+/* square portrait + small red circle — same motif as the front page */
+.author__avatar img {
+  border: none;
+  padding: 0;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+@media (min-width: 1024px) {
+  .author__avatar {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    margin: 16px 16px 0 0;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: $bw-accent;
+      mix-blend-mode: multiply;
+    }
+  }
+}
+
+.author__name {
+  font-size: 1.15em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.author__bio {
+  color: $bw-muted;
+  font-size: 0.85em;
+  line-height: 1.45;
+}
+
+.author__urls {
+  border-radius: 0;
+  box-shadow: none;
+  border: $bw-rule;
+
+  &::before,
+  &::after {
+    display: none;
+  }
+
+  a {
+    color: $bw-black;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.author__urls-wrapper button {
+  border: $bw-rule;
+  border-radius: 0;
+  background: $bw-white;
+  color: $bw-black;
+}
+
+/* ==========================================================================
+   Buttons & notices
+   ========================================================================== */
+
+.btn,
+.btn--primary,
+.btn--inverse,
+.btn--info,
+.btn--success,
+.btn--warning,
+.btn--danger,
+.btn--light-outline {
+  @include bw-label;
+  font-weight: 700;
+  background: $bw-black;
+  color: $bw-white;
+  border: $bw-rule;
+  border-radius: 0;
+  text-decoration: none;
+
+  &:hover,
+  &:visited {
+    color: $bw-white;
+  }
+
+  &:hover {
+    background: $bw-white;
+    color: $bw-black;
+  }
+}
+
+.notice,
+.notice--primary,
+.notice--info,
+.notice--warning,
+.notice--success,
+.notice--danger {
+  background: $bw-white;
+  color: $bw-black;
+  border: $bw-rule;
+  border-left-width: 6px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Archive (Papers, Posts) — ruled grid
+   ========================================================================== */
+
+.archive__subtitle {
+  @include bw-label;
+  border-bottom: $bw-rule;
+  padding-bottom: 0.6em;
+  color: $bw-black;
+}
+
+.archive__item {
+  border-top: $bw-rule;
+  padding-top: 0.9em;
+}
+
+.archive__item-title {
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.archive__item-excerpt {
+  color: $bw-muted;
+}
+
+.archive__item-teaser {
+  border-radius: 0;
+  box-shadow: none;
+  border: $bw-rule;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.page__footer {
+  background: $bw-white;
+  border-top: $bw-rule;
+  color: $bw-black;
+
+  footer {
+    @include bw-label;
+  }
+
+  a {
+    color: $bw-black;
+  }
+}
+
+.page__footer-follow .social-icons {
+  @include bw-label;
+}
+
+/* ==========================================================================
+   Ruled rows — the one list system for papers, lectures and sessions
+   ========================================================================== */
+
+.page__content .rows {
+  list-style: none;
+  margin: 0 0 1em;
+  padding: 0;
+  border-top: $bw-rule;
+
+  > li {
+    margin: 0;
+    border-bottom: $bw-rule;
+  }
+}
+
+.page__content .rows__link {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr) auto 1.5em;
+  gap: 1.5em;
+  align-items: baseline;
+  padding: 1.1em 0.6em;
+  color: $bw-black;
+  text-decoration: none;
+  transition: background 0.12s linear, color 0.12s linear;
+
+  &[href]:hover {
+    background: $bw-accent;
+    color: $bw-white;
+
+    .rows__num,
+    .rows__desc,
+    .rows__meta,
+    .rows__tag {
+      color: $bw-white;
+      border-color: $bw-white;
+    }
+
+    .rows__arrow {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.rows__num {
+  @include bw-label;
+  color: $bw-muted;
+  line-height: 1.4;
+}
+
+.rows__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.rows__title {
+  font-size: 1.2em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.rows__desc {
+  font-size: 0.85em;
+  color: $bw-muted;
+  line-height: 1.4;
+}
+
+.rows__meta {
+  @include bw-label;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9em;
+  color: $bw-muted;
+  white-space: nowrap;
+}
+
+.rows__tag {
+  border: $bw-rule;
+  padding: 0.15em 0.45em;
+  color: $bw-black;
+}
+
+.rows__arrow {
+  text-align: right;
+  transition: transform 0.12s linear;
+}
+
+/* sessions: the presenter may be a long name, let it wrap */
+.rows--sessions .rows__meta {
+  white-space: normal;
+  max-width: 14em;
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  .page__content .rows__link {
+    grid-template-columns: 3.5em minmax(0, 1fr);
+    gap: 0.5em 1em;
+  }
+
+  .rows__meta {
+    grid-column: 2;
+  }
+
+  .rows--sessions .rows__meta {
+    text-align: left;
+  }
+
+  .rows__arrow {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Teaching
+   ========================================================================== */
 
 .teaching-wrap {
   margin-top: 1em;
 }
 
-.teaching-course-title {
-  margin-bottom: 0.1em;
-  font-size: 1.5em;
+.course-block {
+  margin-bottom: 4em;
 }
 
-.teaching-course-sub {
-  color: #767676;
-  font-size: 0.85em;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.course-block__head {
   margin-bottom: 1.2em;
 }
 
-.teaching-course-block {
-  margin-bottom: 3em;
-}
+.page__content h2.course-block__title {
+  margin: 0 0 0.3em;
 
-.teaching-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.25em;
-}
-
-.teaching-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: 0.6em;
-  overflow: hidden;
-  text-decoration: none;
-  background: #fff;
-  border: 1px solid #e8e8e8;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-  color: inherit;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  a {
     text-decoration: none;
 
-    .teaching-card-body h3 {
-      color: #2b7de9;
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
     }
   }
 }
 
-.teaching-card-thumb {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: linear-gradient(135deg, #f4f6f8, #e9edf1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+.course-block__meta {
+  @include bw-label;
+  color: $bw-muted;
+  margin: 0;
 }
 
-.teaching-card-icon {
-  font-size: 2.8em;
-  color: #c94b4b;
-  opacity: 0.85;
-}
-
-.teaching-card-badge {
-  position: absolute;
-  top: 0.6em;
-  right: 0.6em;
-  background: rgba(20, 20, 20, 0.75);
-  color: #fff;
-  font-size: 0.7em;
-  padding: 0.25em 0.55em;
-  border-radius: 0.4em;
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-}
-
-.teaching-card-body {
-  padding: 0.9em 1em 1.1em;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-
-  h3 {
-    font-size: 1.02em;
-    margin: 0 0 0.25em;
-    line-height: 1.3;
-    transition: color 0.15s ease;
-  }
-
-  time {
-    font-size: 0.78em;
-    color: #999;
-    margin-bottom: 0.5em;
-  }
-
-  p {
-    font-size: 0.85em;
-    color: #555;
-    margin: 0;
-    line-height: 1.45;
-  }
-}
-
-.teaching-course-title a {
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.15s ease, color 0.15s ease;
-
-  &:hover {
-    color: #2b7de9;
-    border-bottom-color: #2b7de9;
-  }
-}
+/* ==========================================================================
+   Course page
+   ========================================================================== */
 
 .course-github-link {
-  margin: 0.5em 0 1.5em;
+  margin: 0.5em 0 2em;
 
   a {
+    @include bw-label;
     display: inline-flex;
     align-items: center;
-    gap: 0.4em;
-    font-size: 0.95em;
-    color: #24292f;
-    background: #f6f8fa;
-    border: 1px solid #d0d7de;
-    padding: 0.45em 0.9em;
-    border-radius: 0.5em;
+    gap: 0.6em;
+    font-weight: 700;
+    color: $bw-white;
+    background: $bw-black;
+    border: $bw-rule;
+    padding: 0.8em 1.2em;
     text-decoration: none;
-    transition: background 0.15s ease, border-color 0.15s ease;
+
+    &:hover,
+    &:visited {
+      color: $bw-white;
+    }
 
     &:hover {
-      background: #eaeef1;
-      border-color: #afb8c1;
+      color: $bw-black;
+      background: $bw-white;
     }
   }
 }
@@ -163,7 +683,7 @@ search: false
 .course-slide-block {
   margin-bottom: 2.5em;
   padding-bottom: 2em;
-  border-bottom: 1px solid #eee;
+  border-bottom: $bw-rule;
 
   &:last-child {
     border-bottom: none;
@@ -174,12 +694,12 @@ search: false
   }
 
   time {
-    font-size: 0.8em;
-    color: #999;
+    @include bw-label;
+    color: $bw-muted;
   }
 
   p {
-    color: #555;
+    color: $bw-muted;
     margin: 0.5em 0 1em;
   }
 }
@@ -188,10 +708,9 @@ search: false
   position: relative;
   width: 100%;
   padding-top: 129%; // roughly A4/portrait slide aspect; adjust to taste
-  border: 1px solid #e0e0e0;
-  border-radius: 0.5em;
+  border: $bw-rule;
   overflow: hidden;
-  background: #fafafa;
+  background: $bw-faint;
 
   iframe {
     position: absolute;
@@ -203,98 +722,1146 @@ search: false
 }
 
 .course-slide-fallback {
+  @include bw-label;
   display: inline-flex;
   align-items: center;
-  gap: 0.35em;
-  margin-top: 0.6em;
-  font-size: 0.85em;
-  color: #2b7de9;
+  gap: 0.4em;
+  margin-top: 0.8em;
+}
+
+/* ==========================================================================
+   Paper reading club
+   ========================================================================== */
+
+.paper-club {
+  margin-top: 1em;
+}
+
+.page__content h2.paper-club-heading {
+  @include bw-label;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin: 3em 0 1em;
+  padding-top: 0.8em;
+}
+
+.paper-club-empty {
+  color: $bw-muted;
+}
+
+/* next session: a type-only block — huge red date, big title, facts in a row */
+.pc-next {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2.5em;
+  border-top: 3px solid $bw-black;
+  border-bottom: $bw-rule;
+  padding: 1.5em 0 1.8em;
+}
+
+.pc-next__date {
+  display: flex;
+  flex-direction: column;
+  color: $bw-accent;
+  min-width: 2.2em;
+}
+
+.pc-next__day {
+  font-size: clamp(5rem, 12vw, 9rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+}
+
+.pc-next__month {
+  @include bw-label;
+  font-weight: 700;
+  color: $bw-accent;
+  margin-top: 1em;
+}
+
+.pc-next__label {
+  @include bw-label;
+  margin: 0 0 0.8em;
+}
+
+.page__content .pc-next__title {
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin: 0 0 0.4em;
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+.pc-next__authors {
+  font-size: 0.9em;
+  color: $bw-muted;
+  margin: 0 0 1.4em;
+}
+
+.pc-next__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 1.2em;
+  border-top: $bw-rule;
+
+  > div {
+    padding: 0.7em 1.4em 0 0;
+    margin-right: 1.4em;
+    border-right: $bw-rule;
+
+    &:last-child {
+      border-right: none;
+    }
+  }
+
+  dt {
+    @include bw-label;
+    color: $bw-muted;
+    margin: 0 0 0.2em;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.95em;
+    font-weight: 700;
+  }
+}
+
+.pc-next__notes {
+  font-size: 0.9em;
+  color: $bw-muted;
+  max-width: 40em;
+}
+
+.pc-next__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em;
+  margin: 0;
+
+  a {
+    @include bw-label;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: $bw-rule;
+    padding-bottom: 0.15em;
+  }
+}
+
+/* front page: same block, scaled down to fit half a column */
+.pc-next--compact {
+  gap: 1.4em;
+  border-top-width: 1px;
+  padding-top: 1.1em;
+
+  .pc-next__day {
+    font-size: clamp(3.6rem, 7vw, 5.4rem);
+  }
+
+  .pc-next__title {
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  }
+
+  .pc-next__facts > div {
+    padding-right: 1em;
+    margin-right: 1em;
+  }
+}
+
+@media (max-width: 600px) {
+  .pc-next {
+    grid-template-columns: 1fr;
+    gap: 1em;
+  }
+
+  .pc-next__date {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.6em;
+  }
+}
+
+/* ==========================================================================
+   Front page
+   ========================================================================== */
+
+/* full width: no sidebar column */
+.home-page .page {
+  float: none;
+  width: 100%;
+  padding-inline: 0;
+}
+
+.home-page .page__content {
+  margin-top: 0;
+}
+
+.home-label {
+  @include bw-label;
+  margin: 0 0 1.2em;
+  color: $bw-black;
+}
+
+/* ---- Hero: oversized name + round portrait with offset rings ---- */
+
+.home-hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 2em;
+  padding: 2.5em 0 2em;
+}
+
+.page__content .home-hero__name {
+  margin: 0;
+  font-size: clamp(3.4rem, 13vw, 10rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+
+  span {
+    display: block;
+  }
+}
+
+/* square portrait + solid red circle over its top-right corner —
+   the basic Bauhaus pairing of square and circle. The circle multiplies
+   over the photo, so the overlap reads like overprinted ink. */
+.home-hero__portrait {
+  --dot: clamp(56px, 8vw, 104px);   // circle diameter
+
+  position: relative;
+  isolation: isolate;
+  justify-self: start;   // hug the photo so the circle sits on its corner
+  margin: calc(var(--dot) * 0.4) calc(var(--dot) * 0.4) 0 0;  // room for the circle
+
+  img {
+    display: block;
+    width: clamp(150px, 22vw, 270px);
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--dot) * -0.4);
+    right: calc(var(--dot) * -0.4);
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: $bw-accent;
+    mix-blend-mode: multiply;
+  }
+}
+
+@media (max-width: 700px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero__portrait {
+    order: -1;
+  }
+}
+
+/* ---- Keywords staggered on ruled lines ---- */
+
+.home-keywords {
+  border-top: $bw-rule;
+  margin-bottom: 4em;
+}
+
+.home-keywords__row {
+  border-bottom: $bw-rule;
+  overflow: hidden;
+
+  span {
+    display: inline-block;
+    font-size: clamp(1.6rem, 5.4vw, 4rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    padding: 0.08em 0 0.02em;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-keywords__row span {
+    margin-left: 0 !important;
+  }
+}
+
+/* ---- Intro: label column + large mixed-weight statement ---- */
+
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 3fr;
+  gap: 2em;
+  margin-bottom: 5em;
+}
+
+.home-intro__text {
+  font-size: clamp(1.35rem, 2.8vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: $bw-muted;
+  margin: 0 0 1em;
+
+  strong {
+    color: $bw-black;
+    font-weight: 400;
+  }
+}
+
+.home-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin: 0;
+
+  a {
+    @include bw-label;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    border: $bw-rule;
+    padding: 0.7em 1.1em;
+    text-decoration: none;
+
+    &:hover {
+      background: $bw-black;
+      color: $bw-white;
+
+      i { color: $bw-white; }
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .home-intro {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* ---- Section heads ---- */
+
+.home-section {
+  margin-bottom: 5em;
+}
+
+.home-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  border-top: $bw-rule;
+  padding-top: 0.5em;
+  margin-bottom: 1.5em;
+
+  .page__content & h2,
+  h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+}
+
+.home-more {
+  @include bw-label;
+  white-space: nowrap;
   text-decoration: none;
 
   &:hover {
     text-decoration: underline;
   }
 }
-/* ---------- Paper reading club ---------- */
 
-.paper-club {
-  margin-top: 1em;
+/* ---- Paper Club + Teaching side by side ---- */
+
+.home-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3em;
+  margin-bottom: 5em;
 }
 
-.paper-club-heading {
-  font-size: 1.25em;
-  margin: 1.8em 0 0.8em;
-  color: #767676;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.home-split__col .home-section__head h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
 }
 
-.paper-club-card--featured {
-  border: 1px solid #2b7de9;
-  box-shadow: 0 6px 18px rgba(43,125,233,0.15);
+@media (max-width: 800px) {
+  .home-split {
+    grid-template-columns: 1fr;
+  }
 }
 
-.paper-club-thumb-date {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: #3d4144;
-}
+/* ---- Plain ruled lists (teaching, posts) ---- */
 
-.paper-club-day {
-  font-size: 3em;
-  font-weight: bold;
-  line-height: 1;
-}
-
-.paper-club-month {
-  font-size: 0.8em;
-  color: #767676;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-top: 0.4em;
-}
-
-.paper-club-next-badge {
-  position: absolute;
-  top: 0.6em;
-  left: 0.6em;
-  background: #2b7de9;
-  color: #fff;
-  font-size: 0.7em;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25em 0.55em;
-  border-radius: 0.4em;
-}
-
-.teaching-card-body .paper-club-meta {
-  font-size: 0.8em;
-  color: #767676;
-  margin: 0 0 0.5em;
-}
-
-.paper-club-details {
+.page__content .home-list {
   list-style: none;
-  margin: auto 0 0;
-  padding: 0.7em 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3em 1em;
-  font-size: 0.78em;
-  color: #767676;
+  margin: 0;
+  padding: 0;
+  border-top: $bw-rule;
 
   li {
     margin: 0;
+    border-bottom: $bw-rule;
   }
 
-  i {
-    margin-right: 0.25em;
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    padding: 1em 0.6em;
+    text-decoration: none;
+    transition: background 0.12s linear, color 0.12s linear;
+
+    &:hover {
+      background: $bw-black;
+      color: $bw-white;
+
+      .home-list__meta,
+      time {
+        color: $bw-white;
+      }
+    }
   }
 }
 
-.paper-club-empty {
-  color: #767676;
-  font-style: italic;
+.home-list__title {
+  font-size: 1.15em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.home-list__meta {
+  @include bw-label;
+  color: $bw-muted;
+}
+
+.page__content .home-list--dated a {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  align-items: baseline;
+  gap: 1.5em;
+
+  time {
+    @include bw-label;
+    color: $bw-muted;
+  }
+}
+
+.home-empty {
+  color: $bw-muted;
+}
+
+/* ==========================================================================
+   Accent — one red, used only as a signal
+   (hover, current page, next paper club session, one mark on the front page)
+   ========================================================================== */
+
+::selection {
+  background: $bw-accent;
+  color: $bw-white;
+}
+
+/* text links turn red on hover */
+.page__content a:hover,
+.breadcrumbs a:hover,
+.author__urls a:hover,
+.home-more:hover,
+.page__footer a:hover {
+  color: $bw-accent;
+}
+
+/* menu: red underline on hover and on the current section */
+.greedy-nav .visible-links a {
+  &::before {
+    background: $bw-accent;
+  }
+
+  &.is-current::before {
+    transform: scaleX(1);
+  }
+}
+
+.masthead__cell--title:hover {
+  background: $bw-accent;
+  color: $bw-white;
+}
+
+/* rows and cards fill red instead of black on hover */
+.page__content .home-list a:hover {
+  background: $bw-accent;
+  color: $bw-white;
+}
+
+/* keep text white on the red fill (beats the red text-link hover above) */
+.page__content .rows__link[href]:hover,
+.page__content .home-contact a:hover {
+  color: $bw-white;
+}
+
+.home-contact a:hover {
+  background: $bw-accent;
+  border-color: $bw-accent;
+}
+
+/* front page: a red square closes the name, like a full stop */
+.page__content .home-hero__name span:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.06em;
+  background: $bw-accent;
+}
+
+/* ==========================================================================
+   No author sidebar — content uses the full width
+   (pages that still define their own `sidebar:` keep the theme's two columns)
+   ========================================================================== */
+
+#main:not(:has(> .sidebar)) {
+  .page,
+  .archive {
+    float: none;
+    width: 100%;
+    padding-inline-end: 0;
+  }
+
+  .archive .grid__wrapper {
+    margin-inline-end: 0;
+  }
+}
+
+/* ==========================================================================
+   Footer — ruled grid of link columns + a base line
+   ========================================================================== */
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: $bw-rule;
+}
+
+.footer-col {
+  padding: 0.2em 1.4em 1.4em;
+  border-left: $bw-rule;
+
+  &:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin: 0 0 0.45em;
+  }
+
+  a {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: $bw-black;
+    text-decoration: none;
+
+    &:hover {
+      color: $bw-accent;
+    }
+  }
+}
+
+.footer-col__label {
+  @include bw-label;
+  color: $bw-muted;
+  margin: 0 0 1em;
+}
+
+.footer-col__text {
+  font-size: 0.85rem;
+  color: $bw-muted;
+}
+
+.footer-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  padding-top: 0.9em;
+}
+
+.footer-copy {
+  @include bw-label;
+  color: $bw-muted;
+  margin: 0;
+}
+
+.footer-feed {
+  @include bw-label;
+  font-weight: 700;
+  color: $bw-black;
+  text-decoration: none;
+
+  &:hover {
+    color: $bw-accent;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-col,
+  .footer-col:first-child {
+    padding: 1em 0;
+    border-left: none;
+    border-top: $bw-rule;
+  }
+
+  .footer-col:first-child {
+    border-top: none;
+  }
+}
+
+/* ==========================================================================
+   Single paper / post (layout: doc)
+   ========================================================================== */
+
+.doc-head {
+  padding: 1.5em 0 0;
+}
+
+.doc-kicker {
+  @include bw-label;
+  margin: 0 0 1.2em;
+}
+
+.doc .page__title {
+  max-width: 16em;
+}
+
+.doc-lead {
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: $bw-muted;
+  max-width: 28em;
+  margin: 0 0 1.4em;
+}
+
+/* year / role / tags — same ruled fact row as the paper club */
+.doc-facts {
+  @extend .pc-next__facts;
+  margin-bottom: 0;
+  border-bottom: $bw-rule;
+  padding-bottom: 0.7em;
+}
+
+.doc-figure {
+  margin: 2.5em 0 0;
+  border: $bw-rule;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    background: $bw-white;
+  }
+
+  figcaption {
+    @include bw-label;
+    color: $bw-muted;
+    border-top: $bw-rule;
+    padding: 0.7em 0.9em;
+    margin: 0;
+  }
+}
+
+/* label column + text column, as in the front page "About" block */
+.doc-body {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 3fr;
+  gap: 2em;
+  margin: 3em 0 4em;
+
+  .page__content {
+    margin: 0;
+    font-size: 1.05em;
+    max-width: 40em;
+
+    > p:first-child {
+      margin-top: 0;
+    }
+  }
+}
+
+.doc-body__label {
+  @include bw-label;
+  font-weight: 700;
+  margin: 0.35em 0 0;
+}
+
+@media (max-width: 700px) {
+  .doc-body {
+    grid-template-columns: 1fr;
+    gap: 0.8em;
+  }
+}
+
+/* previous / next: two ruled cells that fill red on hover */
+.doc-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: $bw-rule;
+  border-bottom: $bw-rule;
+  margin-bottom: 2em;
+}
+
+.doc-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  padding: 1.2em 1em;
+  color: $bw-black;
+  text-decoration: none;
+  transition: background 0.12s linear, color 0.12s linear;
+
+  &--next {
+    text-align: right;
+    border-left: $bw-rule;
+  }
+
+  &--empty + &--next,
+  &--prev + &--empty {
+    border-left: $bw-rule;
+  }
+
+  &[href]:hover {
+    background: $bw-accent;
+    color: $bw-white;
+
+    .doc-nav__dir {
+      color: $bw-white;
+    }
+  }
+}
+
+.doc-nav__dir {
+  @include bw-label;
+  color: $bw-muted;
+}
+
+.doc-nav__title {
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 600px) {
+  .doc-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-nav__link--next {
+    text-align: left;
+    border-left: none;
+    border-top: $bw-rule;
+  }
+
+  .doc-nav__link--empty {
+    display: none;
+  }
+}
+
+/* "Read the article →" — solid black block that fills red on hover */
+.doc-cta {
+  margin: 1.6em 0 0;
+}
+
+.doc-cta__btn {
+  @include bw-label;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: $bw-white;
+  background: $bw-black;
+  border: $bw-rule;
+  padding: 1em 1.4em;
+  text-decoration: none;
+  transition: background 0.12s linear, border-color 0.12s linear;
+
+  &:visited {
+    color: $bw-white;
+  }
+
+  span {
+    transition: transform 0.12s linear;
+  }
+
+  &:hover {
+    color: $bw-white;
+    background: $bw-accent;
+    border-color: $bw-accent;
+
+    span {
+      transform: translateX(4px);
+    }
+  }
+}
+
+/* posts have no body label: keep the text in the right-hand column anyway */
+.doc-body > .page__content:first-child {
+  grid-column: 2;
+}
+
+@media (max-width: 700px) {
+  .doc-body > .page__content:first-child {
+    grid-column: 1;
+  }
+}
+
+/* ==========================================================================
+   Teaching — subjects list, materials heading, course page facts
+   ========================================================================== */
+
+.page__content h3.rows-subhead {
+  @include bw-label;
+  font-weight: 700;
+  margin: 2.5em 0 1em;
+}
+
+.page__content h2.teaching-materials-head {
+  margin-top: 1em;
+}
+
+.page__content h3.course-block__title--small {
+  font-size: 1.4em;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.3em;
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+/* external links (official UIB pages) use ↗ — same arrow motion */
+.rows--courses .rows__arrow {
+  font-size: 1.05em;
+}
+
+/* front page: half-width column, keep only code, name and degrees */
+.home-split .rows__meta {
+  display: none;
+}
+
+.home-split .page__content .rows__link,
+.home-split .rows__link {
+  grid-template-columns: 3.8em minmax(0, 1fr) 1.2em;
+}
+
+/* course page */
+.course-facts {
+  margin: 1.5em 0 0;
+}
+
+.course-github-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+
+.course-github-link a.course-guide-link {
+  background: $bw-white;
+  color: $bw-black;
+
+  &:hover {
+    background: $bw-accent;
+    border-color: $bw-accent;
+    color: $bw-white;
+  }
+}
+
+.course-github-link a:hover {
+  background: $bw-accent;
+  border-color: $bw-accent;
+  color: $bw-white;
+}
+
+
+/* ==========================================================================
+   Review fixes — paper details, colour figures, focus, long titles
+   ========================================================================== */
+
+/* research figures carry meaning in colour (saliency maps, heatmaps):
+   on paper pages, figures are shown in full colour */
+.doc--paper img,
+.doc--paper .doc-figure img,
+.doc--paper .page__content img {
+  filter: none;
+}
+
+/* long paper titles: still large, but not poster-size */
+.doc--paper .page__title {
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  max-width: 20em;
+}
+
+.doc-authors {
+  font-size: 1em;
+  line-height: 1.5;
+  margin: 0 0 1.4em;
+  max-width: 44em;
+
+  strong {
+    font-weight: 700;
+    border-bottom: 2px solid $bw-accent;
+  }
+}
+
+.doc-facts__wide {
+  flex-basis: 100%;
+  border-right: none !important;
+  margin-right: 0 !important;
+}
+
+.doc-facts dd a {
+  font-weight: 700;
+}
+
+/* buttons row: read / arXiv / cite */
+.doc-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.6em;
+}
+
+.doc-cta__btn--ghost {
+  background: $bw-white;
+  color: $bw-black;
+  cursor: pointer;
+
+  &:visited {
+    color: $bw-black;
+  }
+
+  &:hover {
+    color: $bw-white;
+  }
+}
+
+.doc-cite {
+  flex-basis: auto;
+
+  > summary {
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &[open] {
+    flex-basis: 100%;
+
+    > summary {
+      background: $bw-black;
+      color: $bw-white;
+    }
+  }
+}
+
+.doc-cite__box {
+  position: relative;
+  margin-top: 0.6em;
+  border: $bw-rule;
+
+  pre {
+    margin: 0;
+    padding: 1em 1.2em;
+    background: $bw-white;
+    font-size: 0.75em;
+    line-height: 1.5;
+    overflow-x: auto;
+    border-radius: 0;
+  }
+
+  code {
+    background: none;
+    padding: 0;
+    font-size: 1em;
+  }
+}
+
+.doc-cite__copy {
+  @include bw-label;
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-weight: 700;
+  background: $bw-black;
+  color: $bw-white;
+  border: none;
+  padding: 0.6em 0.9em;
+  cursor: pointer;
+
+  &:hover {
+    background: $bw-accent;
+  }
+}
+
+/* keyboard focus: a clear black outline everywhere */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid $bw-black;
+  outline-offset: 2px;
+}
+
+.rows__link:focus-visible,
+.doc-nav__link:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ==========================================================================
+   In the media
+   ========================================================================== */
+
+.media-intro {
+  @include bw-label;
+  color: $bw-muted;
+  margin: -0.4em 0 1.2em;
+}
+
+.rows--media .rows__title {
+  font-size: 1.1em;
+}
+
+/* "Listen" toggle + player under a media row (native <audio>, no JS) */
+.media-audio {
+  /* align with the title column of the row: num (4.5em) + gap (1.5em) + padding (0.6em) */
+  margin: -0.4em 0 0;
+  padding: 0 0.6em 1em calc(4.5em + 1.5em + 0.6em);
+
+  &[open] .media-audio__icon {
+    transform: rotate(90deg);
+  }
+
+  audio {
+    display: block;
+    width: 100%;
+    max-width: 34em;
+    margin-top: 0.7em;
+    accent-color: $bw-accent;
+  }
+}
+
+.media-audio__toggle {
+  @include bw-label;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-weight: 700;
+  color: $bw-black;
+  border: $bw-rule;
+  padding: 0.45em 0.8em;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.12s linear, color 0.12s linear;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    background: $bw-accent;
+    border-color: $bw-accent;
+    color: $bw-white;
+  }
+}
+
+.media-audio__icon {
+  display: inline-block;
+  font-size: 0.8em;
+  transition: transform 0.12s linear;
+}
+
+@media (max-width: 700px) {
+  .media-audio {
+    padding-left: calc(3.5em + 1em + 0.6em);
+  }
+}
+
+/* rows with a player: the red hover fills the whole row, player strip included */
+.page__content .rows > li:has(.media-audio) {
+  transition: background 0.12s linear;
+
+  &:hover {
+    background: $bw-accent;
+
+    .rows__link {
+      background: transparent;
+      color: $bw-white;
+    }
+
+    .rows__num,
+    .rows__desc,
+    .rows__meta,
+    .rows__tag {
+      color: $bw-white;
+      border-color: $bw-white;
+    }
+
+    .rows__arrow {
+      transform: translateX(4px);
+    }
+
+    /* the Listen button inverts on the red: white outline, then white fill on its own hover */
+    .media-audio__toggle {
+      color: $bw-white;
+      border-color: $bw-white;
+
+      &:hover {
+        background: $bw-white;
+        color: $bw-accent;
+      }
+    }
+  }
 }

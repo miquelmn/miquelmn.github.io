@@ -4,7 +4,7 @@ main:
     url: /papers/
   #- title: "Datasets"
   #  url: /datasets/
-  - title: "Posts"
+  - title: "News"
     url: /posts/
   - title: "Teaching"
     url: /teaching/

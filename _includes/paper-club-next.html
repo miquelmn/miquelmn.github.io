@@ -1,0 +1,33 @@
+{% comment %}
+  The next paper club session as a large type-only block.
+  Usage: {% include paper-club-next.html session=s %}   add compact=true on the front page.
+{% endcomment %}
+{% assign s = include.session %}
+<article class="pc-next{% if include.compact %} pc-next--compact{% endif %}">
+  <div class="pc-next__date">
+    <span class="pc-next__day">{{ s.date | date: "%-d" }}</span>
+    <span class="pc-next__month">{{ s.date | date: "%b %Y" }}</span>
+  </div>
+  <div class="pc-next__body">
+    <p class="pc-next__label">Next session</p>
+    <h3 class="pc-next__title">
+      {% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}
+    </h3>
+    {% if s.authors or s.venue %}
+      <p class="pc-next__authors">{{ s.authors }}{% if s.authors and s.venue %} · {% endif %}{{ s.venue }}</p>
+    {% endif %}
+    <dl class="pc-next__facts">
+      {% if s.presenter %}<div><dt>Presenter</dt><dd>{{ s.presenter }}</dd></div>{% endif %}
+      {% if s.time %}<div><dt>Time</dt><dd>{{ s.time }}</dd></div>{% endif %}
+      {% if s.place %}<div><dt>Place</dt><dd>{% if s.place == "TBD" %}To be announced{% else %}{{ s.place }}{% endif %}</dd></div>{% endif %}
+    </dl>
+    {% if s.notes and include.compact == nil %}<p class="pc-next__notes">{{ s.notes }}</p>{% endif %}
+    {% if s.pdf or s.url or s.code %}
+    <p class="pc-next__links">
+      {% if s.pdf %}<a href="{{ s.pdf }}" target="_blank" rel="noopener">PDF →</a>{% endif %}
+      {% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">Paper →</a>{% endif %}
+      {% if s.code %}<a href="{{ s.code }}" target="_blank" rel="noopener">Code →</a>{% endif %}
+    </p>
+    {% endif %}
+  </div>
+</article>

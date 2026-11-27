@@ -1,0 +1,142 @@
+---
+layout: default
+---
+{% comment %}
+  Single paper / post page in the site's ruled, type-led style.
+  Papers: type + year, title, lead (excerpt), authors, facts (published, venue, DOI, role),
+          buttons (article, arXiv, BibTeX), colour figures, "Abstract" label beside the body.
+  Posts:  "News · date", facts = date + tags, greyscale photo, no label beside the body.
+  Paper front matter: authors (list), pub_type (journal|conference|preprint), venue,
+  volume, issue, pages, doi, arxiv, role, paper_url, paper_kind.
+{% endcomment %}
+{% assign is_paper = false %}
+{% if page.collection == "papers" %}{% assign is_paper = true %}{% endif %}
+{% assign role = page.role %}
+{% case page.pub_type %}
+  {% when "conference" %}{% assign type_label = "Conference paper" %}
+  {% when "preprint" %}{% assign type_label = "Preprint" %}
+  {% else %}{% assign type_label = "Journal article" %}
+{% endcase %}
+
+{% assign breadcrumbs_enabled = site.breadcrumbs %}
+{% if page.breadcrumbs != null %}{% assign breadcrumbs_enabled = page.breadcrumbs %}{% endif %}
+{% if breadcrumbs_enabled %}{% include breadcrumbs.html %}{% endif %}
+
+<div id="main" role="main">
+  <article class="page doc{% if is_paper %} doc--paper{% endif %}" itemscope itemtype="https://schema.org/{% if is_paper %}ScholarlyArticle{% else %}BlogPosting{% endif %}">
+    <div class="page__inner-wrap">
+
+      <header class="doc-head">
+        <p class="doc-kicker">
+          {% if is_paper %}{{ type_label }}{% else %}News{% endif %}{% if page.date %} · {% if is_paper %}{{ page.date | date: "%Y" }}{% else %}{{ page.date | date: "%-d %B %Y" }}{% endif %}{% endif %}
+        </p>
+        <h1 id="page-title" class="page__title" itemprop="headline">{{ page.title }}</h1>
+        {% if is_paper and page.excerpt %}
+          <p class="doc-lead" itemprop="description">{{ page.excerpt | strip_html | strip }}</p>
+        {% endif %}
+
+        {% if is_paper and page.authors %}
+        <p class="doc-authors">
+          {% for a in page.authors %}{% if a contains "Miró-Nicolau" %}<strong itemprop="author">{{ a }}</strong>{% else %}<span itemprop="author">{{ a }}</span>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+        </p>
+        {% endif %}
+
+        <dl class="doc-facts">
+          {% if page.date %}
+            <div><dt>Published</dt>
+            <dd><time datetime="{{ page.date | date_to_xmlschema }}">{% if is_paper %}{{ page.date | date: "%B %Y" }}{% else %}{{ page.date | date: "%-d %b %Y" }}{% endif %}</time></dd></div>
+          {% endif %}
+          {% if is_paper and page.venue %}
+            <div class="doc-facts__wide"><dt>{% if page.pub_type == "conference" %}Proceedings{% elsif page.pub_type == "preprint" %}Repository{% else %}Journal{% endif %}</dt>
+            <dd><em>{{ page.venue }}</em>{% if page.volume %}, {{ page.volume }}{% if page.issue %}({{ page.issue }}){% endif %}{% endif %}{% if page.pages %}, {{ page.pages }}{% endif %}</dd></div>
+          {% endif %}
+          {% if page.doi %}<div><dt>DOI</dt><dd><a href="https://doi.org/{{ page.doi }}" target="_blank" rel="noopener">{{ page.doi }}</a></dd></div>{% endif %}
+          {% if role %}<div class="doc-facts__wide"><dt>My role</dt><dd>{{ role }}</dd></div>{% endif %}
+          {% if page.tags.size > 0 %}<div><dt>Tags</dt><dd>{{ page.tags | join: " · " }}</dd></div>{% endif %}
+        </dl>
+
+        {% if is_paper %}
+        {% assign ob = "{" %}{% assign cb = "}" %}
+        {% assign year = page.date | date: "%Y" %}
+        {% assign first_family = page.authors.first | split: " " | last | slugify: "latin" | remove: "-" %}
+        {% assign first_word = "" %}
+        {% assign title_words = page.title | split: " " %}
+        {% for w in title_words %}{% if w.size > 3 %}{% assign first_word = w | slugify: "latin" | remove: "-" %}{% break %}{% endif %}{% endfor %}
+        {% comment %}Ruby gsub reads \& as a back-reference, so the replacement needs a doubled backslash{% endcomment %}{% assign esc_amp = "\\" | append: "&" %}
+        {% capture bibtex %}{% if page.pub_type == "conference" %}@inproceedings{% elsif page.pub_type == "preprint" %}@misc{% else %}@article{% endif %}{{ ob }}{{ first_family }}{{ year }}{{ first_word }},
+  title     = {{ ob }}{{ page.title }}{{ cb }},
+  author    = {{ ob }}{{ page.authors | join: " and " }}{{ cb }},
+{% if page.pub_type == "conference" %}  booktitle = {{ ob }}{{ page.venue }}{{ cb }},
+{% elsif page.pub_type == "preprint" %}  eprint    = {{ ob }}{{ page.arxiv }}{{ cb }},
+  archivePrefix = {arXiv},
+{% else %}  journal   = {{ ob }}{{ page.venue | replace: "&", esc_amp }}{{ cb }},
+{% endif %}{% if page.volume %}  volume    = {{ ob }}{{ page.volume }}{{ cb }},
+{% endif %}{% if page.issue %}  number    = {{ ob }}{{ page.issue }}{{ cb }},
+{% endif %}{% if page.pages %}  pages     = {{ ob }}{{ page.pages | replace: "–", "--" }}{{ cb }},
+{% endif %}  year      = {{ ob }}{{ year }}{{ cb }}{% if page.doi %},
+  doi       = {{ ob }}{{ page.doi }}{{ cb }}{% endif %}
+}{% endcapture %}
+
+        <div class="doc-cta">
+          {% if page.paper_url %}
+          <a class="doc-cta__btn" href="{{ page.paper_url }}" target="_blank" rel="noopener">Read the {{ page.paper_kind | default: "paper" }} <span aria-hidden="true">→</span></a>
+          {% endif %}
+          {% if page.arxiv %}{% unless page.paper_url contains "arxiv.org" %}
+          <a class="doc-cta__btn doc-cta__btn--ghost" href="https://arxiv.org/abs/{{ page.arxiv }}" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+          {% endunless %}{% endif %}
+          <details class="doc-cite">
+            <summary class="doc-cta__btn doc-cta__btn--ghost">Cite · BibTeX</summary>
+            <div class="doc-cite__box">
+              <pre id="bibtex"><code>{{ bibtex | strip | escape }}</code></pre>
+              <button type="button" class="doc-cite__copy" data-copy="bibtex">Copy</button>
+            </div>
+          </details>
+        </div>
+        <script>
+          document.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-copy]');
+            if (!b) return;
+            var t = document.getElementById(b.getAttribute('data-copy')).innerText;
+            navigator.clipboard.writeText(t).then(function () {
+              b.textContent = 'Copied';
+              setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+            });
+          });
+        </script>
+        {% endif %}
+      </header>
+
+      {% if page.header.image %}
+      <figure class="doc-figure">
+        <img src="{{ page.header.image | relative_url }}" alt="{{ page.header.image_description | default: page.title | escape }}">
+        {% if page.header.caption %}<figcaption>{{ page.header.caption | markdownify | remove: "<p>" | remove: "</p>" }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}
+
+      <section class="doc-body">
+        {% if is_paper %}<p class="doc-body__label">Abstract</p>{% endif %}
+        <div class="page__content" itemprop="text">
+          {{ content }}
+        </div>
+      </section>
+
+      {% if page.previous or page.next %}
+      <nav class="doc-nav" aria-label="More {% if is_paper %}papers{% else %}news{% endif %}">
+        {% if page.previous %}
+          <a class="doc-nav__link doc-nav__link--prev" href="{{ page.previous.url | relative_url }}">
+            <span class="doc-nav__dir">← {% if is_paper %}Earlier paper{% else %}Older news{% endif %}</span>
+            <span class="doc-nav__title">{{ page.previous.title }}</span>
+          </a>
+        {% else %}<span class="doc-nav__link doc-nav__link--empty"></span>{% endif %}
+        {% if page.next %}
+          <a class="doc-nav__link doc-nav__link--next" href="{{ page.next.url | relative_url }}">
+            <span class="doc-nav__dir">{% if is_paper %}Later paper{% else %}Newer news{% endif %} →</span>
+            <span class="doc-nav__title">{{ page.next.title }}</span>
+          </a>
+        {% else %}<span class="doc-nav__link doc-nav__link--empty"></span>{% endif %}
+      </nav>
+      {% endif %}
+
+    </div>
+  </article>
+</div>

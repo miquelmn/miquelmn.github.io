@@ -1,0 +1,72 @@
+# Subjects taught at the Universitat de les Illes Balears.
+# Source: UIB staff page https://www.uib.eu/personal/ABjI5NDU0Mw/ (read 2026-11-27).
+#
+# Fields:
+#   code:     UIB subject code
+#   name:     subject name
+#   level:    Bachelor or Master
+#   degrees:  degrees the subject is taught in
+#   years:    academic years taught (oldest first)
+#   current:  true if taught this academic year
+#   page:     local course page on this site (optional; takes priority over url)
+#   url:      official UIB subject page / teaching guide
+
+- code: 21722
+  name: "Artificial Intelligence"
+  level: Bachelor
+  degrees:
+    - "Informatics Engineering (Majorca, Ibiza, Minorca)"
+    - "Mathematics"
+    - "Double degree in Mathematics and Informatics Engineering"
+    - "Physics"
+    - "Philosophy"
+  years: ["2022-23", "2023-24", "2024-25", "2025-26", "2026-27"]
+  current: true
+  page: /teaching/21722/
+  url: "https://www.uib.eu/Learn/estudis-de-grau/grau/informatica/GIN3-P/21722/"
+
+- code: 21781
+  name: "Machine Learning"
+  level: Bachelor
+  degrees:
+    - "Informatics Engineering"
+  years: ["2024-25", "2025-26", "2026-27"]
+  current: true
+  url: "https://www.uib.eu/Learn/estudis-de-grau/grau/informatica/GIN3-P/21781/"
+
+- code: 12174
+  name: "Technologies for Data Analysis and Processing"
+  level: Master
+  degrees:
+    - "Master's Degree in Data Analytics and Business Intelligence"
+  years: ["2025-26", "2026-27"]
+  current: true
+  url: "https://www.uib.eu/Learn/estudis-de-master/master/2026-27/MAD2/12174/"
+
+- code: 11630
+  name: "Technologies for Big Data Analysis"
+  level: Master
+  degrees:
+    - "Master's Degree in Big Data Analysis in Economics and Business"
+  years: ["2024-25", "2025-26"]
+  url: "https://www.uib.eu/Learn/estudis-de-master/master/2025-26/MADM/11630/"
+
+- code: 21778
+  name: "Algorithmics and Data Structures I"
+  level: Bachelor
+  degrees:
+    - "Informatics Engineering"
+    - "Double degree in Mathematics and Informatics Engineering"
+  years: ["2024-25"]
+  url: "https://estudis.uib.eu/en/estudis-de-grau/Que-estudiar/cercador/as/2024-25/21778/"
+
+- code: "20302 · 20592"   # same subject, two codes depending on the degree
+  name: "Programming — Computer Science I"
+  level: Bachelor
+  degrees:
+    - "Informatics Engineering"
+    - "Mathematics"
+    - "Double degree in Mathematics and Informatics Engineering"
+    - "Double degree in Mathematics and Telematics"
+  years: ["2023-24", "2024-25"]
+  url: "https://estudis.uib.eu/en/estudis-de-grau/Que-estudiar/cercador/as/2024-25/20302/"

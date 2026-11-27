@@ -1,0 +1,19 @@
+{% comment %}
+  Ruled list of paper club sessions. Usage: {% include paper-club-rows.html sessions=past %}
+{% endcomment %}
+<ol class="rows rows--sessions">
+  {% for s in include.sessions %}
+  {% assign link = s.pdf | default: s.url %}
+  <li>
+    <a class="rows__link"{% if link %} href="{{ link }}" target="_blank" rel="noopener"{% endif %}>
+      <span class="rows__num"><time datetime="{{ s.date | date: '%Y-%m-%d' }}">{{ s.date | date: "%-d %b" }}<br>{{ s.date | date: "%Y" }}</time></span>
+      <span class="rows__main">
+        <span class="rows__title">{{ s.title }}</span>
+        {% if s.authors or s.venue %}<span class="rows__desc">{{ s.authors }}{% if s.authors and s.venue %} · {% endif %}{{ s.venue }}</span>{% endif %}
+      </span>
+      <span class="rows__meta">{% if s.presenter %}<span>{{ s.presenter }}</span>{% endif %}</span>
+      <span class="rows__arrow" aria-hidden="true">→</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>

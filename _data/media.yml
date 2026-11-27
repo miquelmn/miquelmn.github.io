@@ -1,0 +1,99 @@
+# Appearances in press, radio and TV.
+# Shown on the News page ("In the media") and on the front page. Newest first is not
+# required — the templates sort by date.
+#
+# Fields:
+#   date:    YYYY-MM-DD (use the 1st of the month if only the month is known)
+#   type:    press, online, radio or tv
+#   outlet:  newspaper / station / channel
+#   programme: TV or radio programme (optional)
+#   title:   headline or programme title
+#   author:  journalist (optional)
+#   lang:    ca, es or en (optional) — language of the piece
+#   title_lang: language of the title, if different (e.g. an English summary of a Catalan programme)
+#   url:     link to the online version (optional)
+#   pdf:     scan of the printed page, in assets/press/ (optional; used when there is no url)
+#   audio:   recording in assets/audio/ (optional) — adds a "Listen" player under the row
+#   duration: length of the recording in minutes (optional, shown on the Listen button)
+
+- date: 2026-11-05
+  type: tv
+  outlet: "Canal 4"
+  programme: "4Directe"
+  title: "Miquel Miró, experto en inteligencia artificial: «El carpintero tendrá más trabajo que el abogado»"
+  lang: es
+  url: "https://canal4diario.com/4-directe/2026/11/05/miquel-miro-experto-en-inteligencia-artificial-el-carpintero-tendra-mas-trabajo-que-el-abogado/"
+
+- date: 2026-10-13
+  type: radio
+  outlet: "Sa Pobla Ràdio"
+  programme: "Assaig-Error"
+  title: "Assaig-Error 12. La Intel·ligència Artificial"
+  lang: ca
+  url: "https://www.sapoblaradio.cat/a-la-carta/13-10-26-assaig-error-12-la-intelligencia-artificial/"
+
+# Téntol (IB3 Ràdio, weekdays 15–17 h): ib3.org only lists a weekly selection of episodes,
+# so these appearances link to the programme page. Replace with an episode link if one appears.
+- date: 2026-06-22
+  type: radio
+  outlet: "IB3 Ràdio"
+  programme: "Téntol"
+  title: "Our new paper on measuring user trust in explainable AI"
+  title_lang: en
+  lang: ca
+  url: "https://ib3.org/tentol"
+  audio: /assets/audio/2026-06-22-tentol.mp3
+  duration: 56
+
+- date: 2025-10-09
+  type: radio
+  outlet: "IB3 Ràdio"
+  programme: "Téntol"
+  title: "On the number 1000"
+  title_lang: en
+  lang: ca
+  url: "https://ib3.org/tentol"
+  audio: /assets/audio/2025-10-09-tentol.mp3
+  duration: 56
+
+- date: 2024-11-12
+  type: radio
+  outlet: "IB3 Ràdio"
+  programme: "Téntol"
+  title: "Presenting my PhD thesis on explainable AI for medical imaging"
+  title_lang: en
+  lang: ca
+  url: "https://ib3.org/tentol"
+  audio: /assets/audio/2024-11-12-tentol.mp3
+  duration: 27
+
+- date: 2024-10-12
+  type: press
+  outlet: "Ara Balears"
+  title: "“Ser llarg i prim, de Campos i de Can Melero són tres trets definitoris”"
+  author: "Laura López Rigo"
+  lang: ca
+  pdf: /assets/press/2024-10-12-ara-balears.pdf
+
+- date: 2024-06-01   # month approximate — publication date not on the scan
+  type: press
+  outlet: "Felanitx"
+  title: "Elogi de Miquel Miró Nicolau"
+  author: "Montserrat Alcaraz"
+  lang: ca
+  pdf: /assets/press/2024-felanitx-elogi.pdf
+
+- date: 2024-05-28
+  type: radio
+  outlet: "RNE"
+  programme: "Radiodiari Migdia"
+  title: "Interview on Radio Nacional de España"   # programme name and topic not yet added
+  title_lang: en
+  url: "https://rneaudio.rtve.es/a/16123167"
+
+- date: 2024-05-21
+  type: online
+  outlet: "Ressò Digital"
+  title: "El campaner Miquel Miró es doctora amb una tesi sobre l’aplicació de la intel·ligència artificial a la Medicina"
+  lang: ca
+  url: "https://www.ressodigital.cat/2024/05/21/el-campaner-miquel-miro-es-doctora-amb-una-tesi-sobre-laplicacio-de-la-intelligencia-artificial-a-la-medicina/"

@@ -1,0 +1,24 @@
+{% comment %}
+  Ruled list of papers or posts. Papers show their venue and a Journal / Conference / Preprint tag.
+  Usage: {% include doc-rows.html items=papers %}             (left column = year)
+         {% include doc-rows.html items=posts num="date" %}   (left column = day month / year)
+{% endcomment %}
+<ol class="rows">
+  {% for d in include.items %}
+  <li>
+    <a class="rows__link" href="{{ d.url | relative_url }}">
+      <span class="rows__num">{% if include.num == "date" %}{{ d.date | date: "%-d %b" }}<br>{{ d.date | date: "%Y" }}{% else %}{{ d.date | date: "%Y" }}{% endif %}</span>
+      <span class="rows__main">
+        <span class="rows__title">{{ d.title }}</span>
+        {% if d.venue %}
+          <span class="rows__desc"><em>{{ d.venue }}</em></span>
+        {% elsif d.excerpt %}
+          <span class="rows__desc">{{ d.excerpt | strip_html | strip | truncate: 150 }}</span>
+        {% endif %}
+      </span>
+      <span class="rows__meta">{% if d.pub_type %}<span class="rows__tag">{% case d.pub_type %}{% when "conference" %}Conference{% when "preprint" %}Preprint{% else %}Journal{% endcase %}</span>{% endif %}</span>
+      <span class="rows__arrow" aria-hidden="true">→</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>

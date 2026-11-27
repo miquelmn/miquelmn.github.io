@@ -1,0 +1,21 @@
+{% comment %}
+  Ruled list of lectures. Usage: {% include lecture-rows.html items=slides %}
+{% endcomment %}
+<ol class="rows">
+  {% for item in include.items %}
+  <li>
+    <a class="rows__link" href="{{ item.pdf | relative_url }}" target="_blank" rel="noopener">
+      <span class="rows__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <span class="rows__main">
+        <span class="rows__title">{{ item.title }}</span>
+        {% if item.excerpt %}<span class="rows__desc">{{ item.excerpt | strip_html | strip }}</span>{% endif %}
+      </span>
+      <span class="rows__meta">
+        <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%-d %b %Y" }}</time>
+        {% if item.pdf %}<span class="rows__tag">PDF</span>{% endif %}
+      </span>
+      <span class="rows__arrow" aria-hidden="true">→</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>

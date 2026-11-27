@@ -1,6 +1,12 @@
 {% capture logo_path %}{{ site.logo }}{% endcapture %}
 
 <div class="masthead">
+  <div class="masthead__strip">
+    {% if site.subtitle %}<span class="masthead__cell masthead__cell--side">{{ site.subtitle }}</span>{% endif %}
+    <a class="masthead__cell masthead__cell--title" href="{{ '/' | relative_url }}">{{ site.masthead_title | default: site.title }}</a>
+    {% if site.author.location %}<span class="masthead__cell masthead__cell--side">{{ site.author.location }}</span>{% endif %}
+    <span class="masthead__cell masthead__cell--fill"></span>
+  </div>
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
@@ -16,6 +22,7 @@
             <li class="masthead__menu-item">
               <a
                 href="{{ link.url | relative_url }}"
+                {% if page.url contains link.url %}class="is-current" aria-current="page"{% endif %}
                 {% if link.description %} title="{{ link.description }}"{% endif %}
                 {% if link.target %} target="{{ link.target }}"{% endif %}
               >{{ link.title }}</a>

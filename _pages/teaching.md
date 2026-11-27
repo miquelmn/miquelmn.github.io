@@ -2,45 +2,48 @@
 title: "Teaching"
 permalink: /teaching/
 layout: single
-author_profile: true
+author_profile: false
 classes: wide
 ---
 
+I teach in the Department of Mathematics and Computer Science at the Universitat de les Illes Balears, in the Artificial Intelligence and Computer Science area.
+
 <div class="teaching-wrap">
 
-{% assign courses = site.teaching | group_by: "course" %}
-{% for course in courses %}
-  {% assign items = course.items | sort: "date" %}
-  <div class="teaching-course-block">
-  <h2 class="teaching-course-title">
-    {% if items.first.course_url %}
-      <a href="{{ items.first.course_url }}">{{ course.name }}</a>
-    {% else %}
-      {{ course.name }}
-    {% endif %}
-  </h2>
-    <p class="teaching-course-sub">{{ items.first.semester }}</p>
+{% assign current = site.data.courses | where: "current", true %}
+{% assign previous = site.data.courses | where_exp: "c", "c.current != true" %}
 
-    <div class="teaching-grid">
-      {% for item in items %}
-      <a class="teaching-card" href="{{ item.pdf }}" target="_blank" rel="noopener">
-        <div class="teaching-card-thumb">
-          {% if item.thumbnail %}
-            <img src="{{ item.thumbnail }}" alt="{{ item.title }} thumbnail" loading="lazy">
-          {% else %}
-            <i class="fas fa-file-pdf teaching-card-icon"></i>
-          {% endif %}
-          <span class="teaching-card-badge"><i class="fas fa-file-pdf"></i> PDF</span>
-        </div>
-        <div class="teaching-card-body">
-          <h3>{{ item.title }}</h3>
-          <time>{{ item.date | date: "%B %-d, %Y" }}</time>
-          {% if item.excerpt %}<p>{{ item.excerpt }}</p>{% endif %}
-        </div>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
+<section class="course-block">
+  <header class="course-block__head">
+    <h2 class="course-block__title">Courses</h2>
+    <p class="course-block__meta">Currently teaching · {{ current.size }} subjects</p>
+  </header>
+  {% include course-rows.html courses=current %}
+
+  {% if previous.size > 0 %}
+  <h3 class="rows-subhead">Previously</h3>
+  {% include course-rows.html courses=previous %}
+  {% endif %}
+</section>
+
+<h2 class="teaching-materials-head">Lecture materials</h2>
+
+{% assign groups = site.teaching | group_by: "course" %}
+{% for course in groups %}
+  {% assign items = course.items | sort: "date" %}
+  <section class="course-block">
+    <header class="course-block__head">
+      <h3 class="course-block__title course-block__title--small">
+        {% if items.first.course_url %}
+          <a href="{{ items.first.course_url | relative_url }}">{{ course.name }}</a>
+        {% else %}
+          {{ course.name }}
+        {% endif %}
+      </h3>
+      <p class="course-block__meta">{{ items.first.semester }} · {{ items.size }} lectures</p>
+    </header>
+    {% include lecture-rows.html items=items %}
+  </section>
 {% endfor %}
 
 </div>

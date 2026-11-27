@@ -1,21 +1,41 @@
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
+{% comment %}
+  Footer: a ruled grid of link columns built from site.author.links (grouped by `group`),
+  then a thin line with the copyright and the feed.
+{% endcomment %}
+{% assign links = site.author.links | where_exp: "l", "l.url" %}
+{% assign contact = links | where: "group", "contact" %}
+{% assign profiles = links | where: "group", "profiles" %}
+{% assign university = links | where: "group", "university" %}
 
-    {% if site.footer.links %}
-      {% for link in site.footer.links %}
-        {% if link.label and link.url %}
-          <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer"><i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i> {{ link.label }}</a></li>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
+<div class="footer-grid">
+  <nav class="footer-col" aria-label="Contact">
+    <p class="footer-col__label">Contact</p>
+    <ul>
+      {% for l in contact %}<li><a href="{{ l.url }}"{% unless l.url contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}>{{ l.label }} →</a></li>{% endfor %}
+      {% if site.author.cv %}<li><a href="{{ site.author.cv | relative_url }}" target="_blank" rel="noopener">CV →</a></li>{% endif %}
+    </ul>
+  </nav>
 
-    {% unless site.atom_feed.hide %}
-      <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
-    {% endunless %}
-  </ul>
+  <nav class="footer-col" aria-label="Profiles">
+    <p class="footer-col__label">Profiles</p>
+    <ul>
+      {% for l in profiles %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} →</a></li>{% endfor %}
+    </ul>
+  </nav>
+
+  <div class="footer-col">
+    <p class="footer-col__label">University</p>
+    <ul>
+      {% for l in university %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} →</a></li>{% endfor %}
+      {% if site.author.affiliation %}<li class="footer-col__text">{{ site.author.affiliation }}</li>{% endif %}
+      {% if site.author.location %}<li class="footer-col__text">{{ site.author.location }}</li>{% endif %}
+    </ul>
+  </div>
 </div>
 
-<div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} <a href="{{ site.copyright_url | default: site.url }}">{{ site.copyright | default: site.title }}</a>. {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+<div class="footer-base">
+  <p class="footer-copy">&copy; {{ site.time | date: '%Y' }} {{ site.copyright | default: site.title }}</p>
+  {% unless site.atom_feed.hide %}
+    <a class="footer-feed" href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}">{{ site.data.ui-text[site.locale].feed_label | default: "Feed" }} →</a>
+  {% endunless %}
+</div>

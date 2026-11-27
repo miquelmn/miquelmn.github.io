@@ -1,0 +1,32 @@
+{% comment %}
+  Ruled list of media appearances from _data/media.yml.
+  Entries with `audio:` get a "Listen" toggle that opens a native audio player (nothing loads until play).
+  Usage: {% include media-rows.html items=list %}   (pass items already sorted)
+{% endcomment %}
+<ol class="rows rows--media">
+  {% for m in include.items %}
+  {% assign link = m.url | default: m.pdf %}
+  <li>
+    <a class="rows__link"{% if link %} href="{{ link | relative_url }}" target="_blank" rel="noopener"{% endif %}{% if m.lang %} hreflang="{{ m.lang }}"{% endif %}>
+      <span class="rows__num"><time datetime="{{ m.date | date: '%Y-%m-%d' }}">{{ m.date | date: "%b" }}<br>{{ m.date | date: "%Y" }}</time></span>
+      <span class="rows__main">
+        {% assign tl = m.title_lang | default: m.lang %}<span class="rows__title"{% if tl %} lang="{{ tl }}"{% endif %}>{{ m.title }}</span>
+        <span class="rows__desc"><em>{{ m.outlet }}</em>{% if m.programme and m.programme != m.title %} · {{ m.programme }}{% endif %}{% if m.author %} · {{ m.author }}{% endif %}</span>
+      </span>
+      <span class="rows__meta">
+        <span class="rows__tag">{% case m.type %}{% when "radio" %}Radio{% when "tv" %}TV{% when "online" %}Online{% else %}Press{% endcase %}</span>
+        {% if m.url == nil and m.pdf %}<span>PDF</span>{% endif %}
+      </span>
+      <span class="rows__arrow" aria-hidden="true">↗</span>
+    </a>
+    {% if m.audio %}
+    <details class="media-audio">
+      <summary class="media-audio__toggle"><span class="media-audio__icon" aria-hidden="true">▶</span> Listen{% if m.duration %} · {{ m.duration }} min{% endif %}</summary>
+      <audio controls preload="none" src="{{ m.audio | relative_url }}">
+        <a href="{{ m.audio | relative_url }}">Download the recording (MP3)</a>
+      </audio>
+    </details>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>

@@ -115,28 +115,43 @@ analytics:
 author:
   name             : "Miquel Miró Nicolau"
   avatar           : "/assets/img/avatar.jpg"
-  bio              : "PhD in Information and Communications Technologies. Universitat de les Illes Balears (UIB). Main foucs of research eXplainable Artificial Intelligence (XAI)"
+  position         : "Assistant Lecturer"
+  affiliation      : "Universitat de les Illes Balears"
+  bio              : "PhD in Information and Communications Technologies. Universitat de les Illes Balears (UIB). Main focus of research: eXplainable Artificial Intelligence (XAI)."
   location         : "Mallorca"
   email            :
+  # cv             : "/assets/pdf/cv.pdf"   # uncomment once the PDF is in assets/pdf/ — adds a "CV" link
+  # Links. `group` places each one in a footer column (contact, profiles or university);
+  # `primary: true` also shows it as a button in the front page "About" block.
+  # Only entries with a url are shown.
   links:
     - label: "Email"
       icon: "fas fa-fw fa-envelope-square"
       url: "mailto:miquel.miro@uib.cat"
-    - label: "Website"
-      icon: "fas fa-fw fa-link"
-      # url: "https://your-website.com"
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
-      # url: "https://twitter.com/"
-    - label: "Facebook"
-      icon: "fab fa-fw fa-facebook-square"
-      # url: "https://facebook.com/"
+      group: contact
+      primary: true
+    - label: "Google Scholar"
+      icon: "fas fa-fw fa-graduation-cap"
+      url: "https://scholar.google.com/citations?user=MT8QTi4AAAAJ"
+      group: profiles
+      primary: true
+    - label: "ORCID"
+      icon: "fab fa-fw fa-orcid"
+      url: "https://orcid.org/0000-0002-4092-6583"
+      group: profiles
+      primary: true
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
-      # url: "https://github.com/"
-    - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
-      # url: "https://instagram.com/"
+      url: "https://github.com/miquelmn"
+      group: profiles
+    - label: "ResearchGate"
+      icon: "fab fa-fw fa-researchgate"
+      url: "https://www.researchgate.net/profile/Miquel-Miro-Nicolau"
+      group: profiles
+    - label: "UIB staff page"
+      icon: "fas fa-fw fa-university"
+      url: "https://www.uib.eu/personal/ABjI5NDU0Mw/"
+      group: university
 
 # Site Footer
 footer:
@@ -180,6 +195,10 @@ exclude:
   - CHANGELOG
   - config
   - Gemfile
+  - Gemfile.lock
+  - "*.gemspec"
+  - screenshot.png
+  - screenshot-layouts.png
   - Gruntfile.js
   - gulpfile.js
   - LICENSE
@@ -330,8 +349,8 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
+      layout: doc
+      author_profile: false
       read_time: true
       comments: true
       share: true
@@ -342,7 +361,7 @@ defaults:
       type: pages
     values:
       layout: single
-      author_profile: true
+      author_profile: false
   # _datasets
   - scope:
       path: ""
@@ -361,7 +380,7 @@ defaults:
       type: recipes
     values:
       layout: single
-      author_profile: true
+      author_profile: false
       share: true
       comments: true
   # _pets
@@ -370,7 +389,7 @@ defaults:
       type: pets
     values:
       layout: single
-      author_profile: true
+      author_profile: false
       share: true
       comment: true
   # _portfolio
@@ -386,7 +405,7 @@ defaults:
       path: ""
       type: papers
     values:
-      layout: single
+      layout: doc
       author_profile: false
       share: true
   # _teaching
