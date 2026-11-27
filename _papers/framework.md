@@ -10,6 +10,7 @@ authors:
   - "Gabriel Moyà-Alcover"
   - "Antonia Paniza-Fullana"
 pub_type: conference            # journal, conference or preprint
+topics: [trust]   # ids from _data/topics.yml (front page grid + Papers filters)
 venue: "Proceedings of the 20th International Conference on Evaluation of Novel Approaches to Software Engineering (ENASE 2025)"
 doi: "10.5220/0013289600003928"
 arxiv: "2504.08552"

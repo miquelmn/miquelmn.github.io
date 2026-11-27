@@ -1,0 +1,45 @@
+{% comment %}Teaching body (subjects + lecture materials), shared by /teaching/ and /ca/teaching/.{% endcomment %}
+{% assign lang = page.locale | default: "en" | slice: 0, 2 %}{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}{% assign pre = t.prefix %}
+<div class="teaching-wrap">
+
+{% assign current = site.data.courses | where: "current", true %}
+{% assign previous = site.data.courses | where_exp: "c", "c.current != true" %}
+
+<section class="course-block">
+  <header class="course-block__head">
+    <h2 class="course-block__title">{{ t.courses }}</h2>
+    <p class="course-block__meta">{{ t.currently_teaching }} · {{ current.size }} {{ t.subjects }}</p>
+  </header>
+  {% include course-rows.html courses=current %}
+
+  {% if previous.size > 0 %}
+  {% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+  <h3 class="rows-subhead">{{ t.previously }}</h3>
+  {% include course-rows.html courses=previous %}
+  {% endif %}
+</section>
+
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+<h2 class="teaching-materials-head">{{ t.lecture_materials }}</h2>
+
+{% assign groups = site.teaching | group_by: "course" %}
+{% for course in groups %}
+  {% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+  {% assign items = course.items | sort: "date" %}
+  {% assign info = site.data.courses | where_exp: "c", "c.page == items.first.course_url" | first %}
+  <section class="course-block">
+    <header class="course-block__head">
+      <h3 class="course-block__title course-block__title--small">
+        {% if items.first.course_url %}
+          <a href="{{ pre | append: items.first.course_url | relative_url }}">{% if lang == "ca" and info.name_ca %}{{ info.code }} — {{ info.name_ca }}{% else %}{{ course.name }}{% endif %}</a>
+        {% else %}
+          {{ course.name }}
+        {% endif %}
+      </h3>
+      <p class="course-block__meta">{% if lang == "ca" %}{{ items.first.semester_ca | default: items.first.semester }}{% else %}{{ items.first.semester }}{% endif %} · {{ items.size }} {{ t.lectures }}</p>
+    </header>
+    {% include lecture-rows.html items=items %}
+  </section>
+{% endfor %}
+
+</div>

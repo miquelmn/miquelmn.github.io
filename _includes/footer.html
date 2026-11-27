@@ -2,29 +2,30 @@
   Footer: a ruled grid of link columns built from site.author.links (grouped by `group`),
   then a thin line with the copyright and the feed.
 {% endcomment %}
+{% assign t = site.data.i18n[include.lang] | default: site.data.i18n.en %}
 {% assign links = site.author.links | where_exp: "l", "l.url" %}
 {% assign contact = links | where: "group", "contact" %}
 {% assign profiles = links | where: "group", "profiles" %}
 {% assign university = links | where: "group", "university" %}
 
 <div class="footer-grid">
-  <nav class="footer-col" aria-label="Contact">
-    <p class="footer-col__label">Contact</p>
+  <nav class="footer-col" aria-label="{{ t.contact }}">
+    <p class="footer-col__label">{{ t.contact }}</p>
     <ul>
       {% for l in contact %}<li><a href="{{ l.url }}"{% unless l.url contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}>{{ l.label }} →</a></li>{% endfor %}
       {% if site.author.cv %}<li><a href="{{ site.author.cv | relative_url }}" target="_blank" rel="noopener">CV →</a></li>{% endif %}
     </ul>
   </nav>
 
-  <nav class="footer-col" aria-label="Profiles">
-    <p class="footer-col__label">Profiles</p>
+  <nav class="footer-col" aria-label="{{ t.profiles }}">
+    <p class="footer-col__label">{{ t.profiles }}</p>
     <ul>
       {% for l in profiles %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} →</a></li>{% endfor %}
     </ul>
   </nav>
 
   <div class="footer-col">
-    <p class="footer-col__label">University</p>
+    <p class="footer-col__label">{{ t.university }}</p>
     <ul>
       {% for l in university %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} →</a></li>{% endfor %}
       {% if site.author.affiliation %}<li class="footer-col__text">{{ site.author.affiliation }}</li>{% endif %}
@@ -36,6 +37,6 @@
 <div class="footer-base">
   <p class="footer-copy">&copy; {{ site.time | date: '%Y' }} {{ site.copyright | default: site.title }}</p>
   {% unless site.atom_feed.hide %}
-    <a class="footer-feed" href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}">{{ site.data.ui-text[site.locale].feed_label | default: "Feed" }} →</a>
+    <a class="footer-feed" href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}">{{ t.feed }} →</a>
   {% endunless %}
 </div>

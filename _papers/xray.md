@@ -8,6 +8,7 @@ authors:
   - "Gabriel Moyà-Alcover"
   - "Antoni Jaume-i-Capó"
 pub_type: journal            # journal, conference or preprint
+topics: [medical-imaging]   # ids from _data/topics.yml (front page grid + Papers filters)
 venue: "Applied Sciences"
 volume: "12"
 issue: "9"

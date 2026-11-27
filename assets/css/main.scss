@@ -676,59 +676,6 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-.course-slides {
-  margin-top: 2em;
-}
-
-.course-slide-block {
-  margin-bottom: 2.5em;
-  padding-bottom: 2em;
-  border-bottom: $bw-rule;
-
-  &:last-child {
-    border-bottom: none;
-  }
-
-  h3 {
-    margin-bottom: 0.15em;
-  }
-
-  time {
-    @include bw-label;
-    color: $bw-muted;
-  }
-
-  p {
-    color: $bw-muted;
-    margin: 0.5em 0 1em;
-  }
-}
-
-.course-slide-embed {
-  position: relative;
-  width: 100%;
-  padding-top: 129%; // roughly A4/portrait slide aspect; adjust to taste
-  border: $bw-rule;
-  overflow: hidden;
-  background: $bw-faint;
-
-  iframe {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-}
-
-.course-slide-fallback {
-  @include bw-label;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  margin-top: 0.8em;
-}
-
 /* ==========================================================================
    Paper reading club
    ========================================================================== */
@@ -975,33 +922,114 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* ---- Keywords staggered on ruled lines ---- */
+/* ---- Topic grid: one square per research topic, paper count set huge ---- */
 
-.home-keywords {
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   border-top: $bw-rule;
+  border-left: $bw-rule;
   margin-bottom: 4em;
 }
 
-.home-keywords__row {
+.page__content .topic-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.9em 1em 1em;
+  border-right: $bw-rule;
   border-bottom: $bw-rule;
-  overflow: hidden;
+  color: $bw-black;
+  text-decoration: none;
+  transition: background 0.12s linear, color 0.12s linear;
 
-  span {
-    display: inline-block;
-    font-size: clamp(1.6rem, 5.4vw, 4rem);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-    padding: 0.08em 0 0.02em;
-    white-space: nowrap;
+  &:hover {
+    background: $bw-accent;
+    color: $bw-white;
+
+    .topic-cell__unit {
+      color: $bw-white;
+    }
   }
 }
 
+.topic-cell__count {
+  font-size: clamp(3.4rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.topic-cell__label {
+  font-size: 1.05em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-top: auto;
+}
+
+.topic-cell__unit {
+  @include bw-label;
+  color: $bw-muted;
+  margin-top: 0.5em;
+}
+
 @media (max-width: 600px) {
-  .home-keywords__row span {
-    margin-left: 0 !important;
+  .topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .page__content .topic-cell {
+    aspect-ratio: auto;
+    min-height: 9.5em;
+  }
+}
+
+/* ---- Papers page: topic filter chips ---- */
+
+.topic-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0 0 1.6em;
+}
+
+.page__content .topic-filter__chip {
+  @include bw-label;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6em;
+  border: $bw-rule;
+  padding: 0.55em 0.9em;
+  color: $bw-black;
+  text-decoration: none;
+
+  span {
+    color: $bw-muted;
+  }
+
+  &:hover {
+    background: $bw-accent;
+    border-color: $bw-accent;
+    color: $bw-white;
+
+    span { color: $bw-white; }
+  }
+
+  &.is-active {
+    background: $bw-black;
+    border-color: $bw-black;
+    color: $bw-white;
+
+    span { color: $bw-white; }
+  }
+}
+
+.page__content .rows > li[hidden] {
+  display: none;
 }
 
 /* ---- Intro: label column + large mixed-weight statement ---- */
@@ -1112,63 +1140,6 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* ---- Plain ruled lists (teaching, posts) ---- */
-
-.page__content .home-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: $bw-rule;
-
-  li {
-    margin: 0;
-    border-bottom: $bw-rule;
-  }
-
-  a {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3em;
-    padding: 1em 0.6em;
-    text-decoration: none;
-    transition: background 0.12s linear, color 0.12s linear;
-
-    &:hover {
-      background: $bw-black;
-      color: $bw-white;
-
-      .home-list__meta,
-      time {
-        color: $bw-white;
-      }
-    }
-  }
-}
-
-.home-list__title {
-  font-size: 1.15em;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-}
-
-.home-list__meta {
-  @include bw-label;
-  color: $bw-muted;
-}
-
-.page__content .home-list--dated a {
-  display: grid;
-  grid-template-columns: 7em 1fr;
-  align-items: baseline;
-  gap: 1.5em;
-
-  time {
-    @include bw-label;
-    color: $bw-muted;
-  }
-}
-
 .home-empty {
   color: $bw-muted;
 }
@@ -1208,13 +1179,7 @@ h1, h2, h3, h4, h5, h6 {
   color: $bw-white;
 }
 
-/* rows and cards fill red instead of black on hover */
-.page__content .home-list a:hover {
-  background: $bw-accent;
-  color: $bw-white;
-}
-
-/* keep text white on the red fill (beats the red text-link hover above) */
+/* keep text white on red fills (beats the red text-link hover above) */
 .page__content .rows__link[href]:hover,
 .page__content .home-contact a:hover {
   color: $bw-white;
@@ -1864,4 +1829,65 @@ input:focus-visible {
       }
     }
   }
+}
+
+/* ==========================================================================
+   404
+   ========================================================================== */
+
+.not-found-page .page__title {
+  /* the huge 404 below is the visual title */
+  font-size: 1rem;
+  @include bw-label;
+}
+
+.not-found__code {
+  font-size: clamp(7rem, 26vw, 18rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  margin: 0 0 0.3em;
+
+  &::after {
+    /* the site's red square, as a full stop */
+    content: "";
+    display: inline-block;
+    width: 0.12em;
+    height: 0.12em;
+    margin-left: 0.04em;
+    background: $bw-accent;
+  }
+}
+
+.not-found__text {
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.02em;
+  color: $bw-muted;
+  max-width: 30em;
+  margin-bottom: 1.6em;
+}
+
+/* ==========================================================================
+   Catalan version
+   ========================================================================== */
+
+/* language switch: last cell of the masthead strip */
+.masthead__cell--lang {
+  border-right: none;
+  border-left: $bw-rule;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    background: $bw-accent;
+    color: $bw-white;
+  }
+}
+
+/* "this content is in English" note on Catalan pages */
+.lang-note {
+  @include bw-label;
+  color: $bw-muted;
+  border-left: 3px solid $bw-black;
+  padding-left: 0.8em;
 }

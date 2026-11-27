@@ -3,9 +3,9 @@
 #
 # Fields:
 #   code:     UIB subject code
-#   name:     subject name
+#   name:     subject name (name_ca: Catalan name)
 #   level:    Bachelor or Master
-#   degrees:  degrees the subject is taught in
+#   degrees:  degrees the subject is taught in (degrees_ca: in Catalan)
 #   years:    academic years taught (oldest first)
 #   current:  true if taught this academic year
 #   page:     local course page on this site (optional; takes priority over url)
@@ -13,13 +13,20 @@
 
 - code: 21722
   name: "Artificial Intelligence"
+  name_ca: "Intel·ligència Artificial"
   level: Bachelor
   degrees:
-    - "Informatics Engineering (Majorca, Ibiza, Minorca)"
+    - "Informatics Engineering (Mallorca, Eivisa, Menorca)"
     - "Mathematics"
     - "Double degree in Mathematics and Informatics Engineering"
     - "Physics"
     - "Philosophy"
+  degrees_ca:
+    - "Grau en Enginyeria Informàtica (Mallorca, Eivissa, Menorca)"
+    - "Grau en Matemàtiques"
+    - "Doble titulació de Matemàtiques i Enginyeria Informàtica"
+    - "Grau en Física"
+    - "Grau en Filosofia"
   years: ["2022-23", "2023-24", "2024-25", "2025-26", "2026-27"]
   current: true
   page: /teaching/21722/
@@ -27,46 +34,65 @@
 
 - code: 21781
   name: "Machine Learning"
+  name_ca: "Aprenentatge Automàtic"
   level: Bachelor
   degrees:
     - "Informatics Engineering"
+  degrees_ca:
+    - "Grau en Enginyeria Informàtica"
   years: ["2024-25", "2025-26", "2026-27"]
   current: true
   url: "https://www.uib.eu/Learn/estudis-de-grau/grau/informatica/GIN3-P/21781/"
 
 - code: 12174
   name: "Technologies for Data Analysis and Processing"
+  name_ca: "Tecnologies per a l’Anàlisi i el Processament de Dades"
   level: Master
   degrees:
     - "Master's Degree in Data Analytics and Business Intelligence"
+  degrees_ca:
+    - "Màster en Analítica de Dades i Intel·ligència de Negoci"
   years: ["2025-26", "2026-27"]
   current: true
   url: "https://www.uib.eu/Learn/estudis-de-master/master/2026-27/MAD2/12174/"
 
 - code: 11630
   name: "Technologies for Big Data Analysis"
+  name_ca: "Tecnologies per a l’Anàlisi de Dades Massives"
   level: Master
   degrees:
     - "Master's Degree in Big Data Analysis in Economics and Business"
+  degrees_ca:
+    - "Màster en Anàlisi de Dades Massives en Economia i Empresa"
   years: ["2024-25", "2025-26"]
   url: "https://www.uib.eu/Learn/estudis-de-master/master/2025-26/MADM/11630/"
 
 - code: 21778
   name: "Algorithmics and Data Structures I"
+  name_ca: "Algorísmia i Estructures de Dades I"
   level: Bachelor
   degrees:
     - "Informatics Engineering"
     - "Double degree in Mathematics and Informatics Engineering"
+  degrees_ca:
+    - "Grau en Enginyeria Informàtica"
+    - "Doble titulació de Matemàtiques i Enginyeria Informàtica"
   years: ["2024-25"]
   url: "https://estudis.uib.eu/en/estudis-de-grau/Que-estudiar/cercador/as/2024-25/21778/"
 
 - code: "20302 · 20592"   # same subject, two codes depending on the degree
   name: "Programming — Computer Science I"
+  name_ca: "Programació — Informàtica I"
   level: Bachelor
   degrees:
     - "Informatics Engineering"
     - "Mathematics"
     - "Double degree in Mathematics and Informatics Engineering"
     - "Double degree in Mathematics and Telematics"
+  degrees_ca:
+    - "Grau en Enginyeria Informàtica"
+    - "Grau en Matemàtiques"
+    - "Doble titulació de Matemàtiques i Enginyeria Informàtica"
+    - "Doble titulació de Matemàtiques i Telemàtica"
   years: ["2023-24", "2024-25"]
   url: "https://estudis.uib.eu/en/estudis-de-grau/Que-estudiar/cercador/as/2024-25/20302/"

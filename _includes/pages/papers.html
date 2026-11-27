@@ -1,0 +1,32 @@
+{% comment %}Papers list with topic filters, shared by /papers/ and /ca/papers/.{% endcomment %}
+{% assign lang = page.locale | default: "en" | slice: 0, 2 %}{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}{% assign pre = t.prefix %}
+{% assign papers = site.papers | sort: "date" | reverse %}
+<nav class="topic-filter" aria-label="{{ t.filter_label }}">
+  <a class="topic-filter__chip is-active" href="#" data-topic="">{{ t.all }} <span>{{ papers.size }}</span></a>
+  {% for topic in site.data.topics %}
+  {% assign tp = papers | where_exp: "p", "p.topics contains topic.id" %}
+  <a class="topic-filter__chip" href="#{{ topic.id }}" data-topic="{{ topic.id }}">{% if lang == "ca" %}{{ topic.label_ca | default: topic.label }}{% else %}{{ topic.label }}{% endif %} <span>{{ tp.size }}</span></a>
+  {% endfor %}
+</nav>
+
+{% include doc-rows.html items=papers %}
+
+<script>
+  // Filter the list by the topic in the URL hash (#fidelity). Without JS, all papers show.
+  (function () {
+    var rows = document.querySelectorAll('.rows > li[data-topics]');
+    var chips = document.querySelectorAll('.topic-filter__chip');
+    function apply() {
+      var t = decodeURIComponent(location.hash.slice(1));
+      rows.forEach(function (li) {
+        var on = !t || (' ' + li.getAttribute('data-topics') + ' ').indexOf(' ' + t + ' ') > -1;
+        li.hidden = !on;
+      });
+      chips.forEach(function (c) {
+        c.classList.toggle('is-active', c.getAttribute('data-topic') === t);
+      });
+    }
+    window.addEventListener('hashchange', apply);
+    apply();
+  })();
+</script>

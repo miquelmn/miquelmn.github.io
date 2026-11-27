@@ -51,6 +51,7 @@ layout: default
             <dd><em>{{ page.venue }}</em>{% if page.volume %}, {{ page.volume }}{% if page.issue %}({{ page.issue }}){% endif %}{% endif %}{% if page.pages %}, {{ page.pages }}{% endif %}</dd></div>
           {% endif %}
           {% if page.doi %}<div><dt>DOI</dt><dd><a href="https://doi.org/{{ page.doi }}" target="_blank" rel="noopener">{{ page.doi }}</a></dd></div>{% endif %}
+          {% if is_paper and page.topics %}<div><dt>Topics</dt><dd>{% for id in page.topics %}{% assign t = site.data.topics | where: "id", id | first %}<a href="{{ '/papers/' | relative_url }}#{{ id }}">{{ t.label | default: id }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</dd></div>{% endif %}
           {% if role %}<div class="doc-facts__wide"><dt>My role</dt><dd>{{ role }}</dd></div>{% endif %}
           {% if page.tags.size > 0 %}<div><dt>Tags</dt><dd>{{ page.tags | join: " · " }}</dd></div>{% endif %}
         </dl>

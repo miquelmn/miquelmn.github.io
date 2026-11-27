@@ -1,24 +1,36 @@
 {% capture logo_path %}{{ site.logo }}{% endcapture %}
+{% assign lang = page.locale | default: "en" | slice: 0, 2 %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% if lang == "ca" %}{% assign nav = site.data.navigation.main_ca %}{% assign subtitle = t.subtitle %}{% else %}{% assign nav = site.data.navigation.main %}{% assign subtitle = site.subtitle %}{% endif %}
+{% comment %}Language switch: the same page in the other language if it exists, else that language's home.{% endcomment %}
+{% if lang == "ca" %}
+  {% assign alt_url = page.url | remove_first: "/ca" %}
+{% else %}
+  {% assign alt_url = "/ca" | append: page.url %}
+{% endif %}
+{% assign alt_page = site.pages | where: "url", alt_url | first %}
+{% unless alt_page %}{% assign alt_url = site.data.i18n[t.switch_lang].home_url %}{% endunless %}
 
 <div class="masthead">
   <div class="masthead__strip">
-    {% if site.subtitle %}<span class="masthead__cell masthead__cell--side">{{ site.subtitle }}</span>{% endif %}
-    <a class="masthead__cell masthead__cell--title" href="{{ '/' | relative_url }}">{{ site.masthead_title | default: site.title }}</a>
+    {% if subtitle %}<span class="masthead__cell masthead__cell--side">{{ subtitle }}</span>{% endif %}
+    <a class="masthead__cell masthead__cell--title" href="{{ t.home_url | relative_url }}">{{ site.masthead_title | default: site.title }}</a>
     {% if site.author.location %}<span class="masthead__cell masthead__cell--side">{{ site.author.location }}</span>{% endif %}
     <span class="masthead__cell masthead__cell--fill"></span>
+    <a class="masthead__cell masthead__cell--lang" href="{{ alt_url | relative_url }}" hreflang="{{ t.switch_lang }}" lang="{{ t.switch_lang }}">{{ t.switch_label }}</a>
   </div>
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
         {% unless logo_path == empty %}
-          <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
+          <a class="site-logo" href="{{ t.home_url | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
         {% endunless %}
-        <a class="site-title" href="{{ '/' | relative_url }}">
+        <a class="site-title" href="{{ t.home_url | relative_url }}">
           {{ site.masthead_title | default: site.title }}
-          {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle }}</span>{% endif %}
+          {% if subtitle %}<span class="site-subtitle">{{ subtitle }}</span>{% endif %}
         </a>
         <ul class="visible-links">
-          {%- for link in site.data.navigation.main -%}
+          {%- for link in nav -%}
             <li class="masthead__menu-item">
               <a
                 href="{{ link.url | relative_url }}"
@@ -31,12 +43,12 @@
         </ul>
         {% if site.search == true %}
         <button class="search__toggle" type="button">
-          <span class="visually-hidden">{{ site.data.ui-text[site.locale].search_label | default: "Toggle search" }}</span>
+          <span class="visually-hidden">{{ site.data.ui-text[lang].search_label | default: "Toggle search" }}</span>
           <i class="fas fa-search"></i>
         </button>
         {% endif %}
         <button class="greedy-nav__toggle hidden" type="button">
-          <span class="visually-hidden">{{ site.data.ui-text[site.locale].menu_label | default: "Toggle menu" }}</span>
+          <span class="visually-hidden">{{ site.data.ui-text[lang].menu_label | default: "Toggle menu" }}</span>
           <div class="navicon"></div>
         </button>
         <ul class="hidden-links hidden"></ul>

@@ -1,0 +1,11 @@
+{% comment %}News: own posts + media appearances, shared by /posts/ and /ca/posts/.{% endcomment %}
+{% assign lang = page.locale | default: "en" | slice: 0, 2 %}{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}{% assign pre = t.prefix %}
+{% include doc-rows.html items=site.posts num="date" %}
+
+{% assign media = site.data.media | sort: "date" | reverse %}
+{% if media.size > 0 %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+<h2>{{ t.in_the_media }}</h2>
+<p class="media-intro">{{ t.media_intro }}</p>
+{% include media-rows.html items=media %}
+{% endif %}

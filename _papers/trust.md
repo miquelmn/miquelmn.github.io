@@ -12,6 +12,7 @@ authors:
   - "Maria Gemma Sempere Campello"
   - "Juan Antonio Palmer Sancho"
 pub_type: journal            # journal, conference or preprint
+topics: [trust]   # ids from _data/topics.yml (front page grid + Papers filters)
 venue: "Frontiers in Computer Science"
 volume: "8"
 pages: "1746591"

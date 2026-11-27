@@ -1,0 +1,37 @@
+{% comment %}Paper club sessions, shared by /paper-club/ and /ca/paper-club/.{% endcomment %}
+{% assign lang = page.locale | default: "en" | slice: 0, 2 %}{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}{% assign pre = t.prefix %}
+{% assign sessions = site.data.paper_club | sort: "date" %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign upcoming = "" | split: "" %}
+{% assign past = "" | split: "" %}
+{% for s in sessions %}
+  {% assign d = s.date | date: "%Y-%m-%d" %}
+  {% if d >= today %}
+    {% assign upcoming = upcoming | push: s %}
+  {% else %}
+    {% assign past = past | push: s %}
+  {% endif %}
+{% endfor %}
+
+<div class="paper-club">
+
+{% if upcoming.size > 0 %}
+  {% include paper-club-next.html session=upcoming.first %}
+
+  {% if upcoming.size > 1 %}
+  <h2 class="paper-club-heading">{{ t.upcoming }}</h2>
+  {% assign later = upcoming | slice: 1, upcoming.size %}
+  {% include paper-club-rows.html sessions=later %}
+  {% endif %}
+{% else %}
+  <p class="paper-club-empty">{{ t.no_session_long }}</p>
+{% endif %}
+
+{% if past.size > 0 %}
+  {% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+  <h2 class="paper-club-heading">{{ t.past_sessions }}</h2>
+  {% assign past = past | reverse %}
+  {% include paper-club-rows.html sessions=past %}
+{% endif %}
+
+</div>

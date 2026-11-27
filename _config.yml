@@ -22,7 +22,7 @@ title_separator          : "-"
 subtitle                 : "Research Scientist" # site tagline that appears below site title in masthead
 name                     : "Miquel Miró Nicolau"
 description              : "Personal page of Miquel Miró Nicolau."
-url                      : # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url                      : "https://miquelmn.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
@@ -95,7 +95,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : # Open Graph/Twitter default site image
+og_image                 : "/assets/og/home.png" # fallback share preview (see scripts/make_og_images.py)
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -153,29 +153,6 @@ author:
       url: "https://www.uib.eu/personal/ABjI5NDU0Mw/"
       group: university
 
-# Site Footer
-footer:
-  links:
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
-      # url:
-    - label: "Facebook"
-      icon: "fab fa-fw fa-facebook-square"
-      # url:
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/miquelmn"
-    - label: "GitLab"
-      icon: "fab fa-fw fa-gitlab"
-      # url:
-    - label: "Bitbucket"
-      icon: "fab fa-fw fa-bitbucket"
-      # url:
-    - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
-      # url:
-
-
 # Reading Files
 include:
   - .htaccess
@@ -210,6 +187,7 @@ exclude:
   - README
   - tmp
   - /docs # ignore Minimal Mistakes /docs
+  - scripts
   - /test # ignore Minimal Mistakes /test
 keep_files:
   - .git
@@ -338,7 +316,7 @@ collections:
     output: true
     permalink: /:collection/:path/
   teaching:
-    output: true
+    output: false   # lectures are listed on /teaching/ and open their PDFs; no page per lecture
     permalink: /teaching/:path/
 
 

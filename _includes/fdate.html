@@ -1,0 +1,22 @@
+{%- comment -%}
+  Date in the page's language.
+  Usage: {% include fdate.html date=d fmt="day_mon" %}
+  fmt: day_mon  → 16 Nov / 16 nov
+       mon      → Nov / nov
+       mon_year → Nov 2026 / nov 2026
+       month_year → November 2026 / novembre 2026
+       full     → 16 November 2026 / 16 de novembre de 2026
+{%- endcomment -%}
+{%- assign _lang = page.locale | default: "en" | slice: 0, 2 -%}
+{%- assign _t = site.data.i18n[_lang] | default: site.data.i18n.en -%}
+{%- assign _m = include.date | date: "%-m" | minus: 1 -%}
+{%- assign _d = include.date | date: "%-d" -%}
+{%- assign _y = include.date | date: "%Y" -%}
+{%- case include.fmt -%}
+{%- when "day_mon" -%}{{ _d }} {{ _t.months_short[_m] }}
+{%- when "mon" -%}{{ _t.months_short[_m] }}
+{%- when "mon_year" -%}{{ _t.months_short[_m] }} {{ _y }}
+{%- when "month_year" -%}{{ _t.months[_m] }} {{ _y }}
+{%- when "full" -%}{% if _lang == "ca" %}{{ _d }} {{ _t.months_of[_m] }} de {{ _y }}{% else %}{{ _d }} {{ _t.months[_m] }} {{ _y }}{% endif %}
+{%- else -%}{{ _d }} {{ _t.months_short[_m] }} {{ _y }}
+{%- endcase -%}

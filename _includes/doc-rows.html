@@ -1,22 +1,30 @@
 {% comment %}
   Ruled list of papers or posts. Papers show their venue and a Journal / Conference / Preprint tag.
+  On Catalan pages, posts use `title_ca` / `excerpt_ca` from their front matter when present.
   Usage: {% include doc-rows.html items=papers %}             (left column = year)
          {% include doc-rows.html items=posts num="date" %}   (left column = day month / year)
 {% endcomment %}
+{% assign lang = page.locale | default: "en" | slice: 0, 2 %}{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
 <ol class="rows">
   {% for d in include.items %}
-  <li>
+  <li{% if d.topics %} data-topics="{{ d.topics | join: ' ' }}"{% endif %}>
     <a class="rows__link" href="{{ d.url | relative_url }}">
-      <span class="rows__num">{% if include.num == "date" %}{{ d.date | date: "%-d %b" }}<br>{{ d.date | date: "%Y" }}{% else %}{{ d.date | date: "%Y" }}{% endif %}</span>
+      <span class="rows__num">{% if include.num == "date" %}{% include fdate.html date=d.date fmt="day_mon" %}<br>{{ d.date | date: "%Y" }}{% else %}{{ d.date | date: "%Y" }}{% endif %}</span>
       <span class="rows__main">
-        <span class="rows__title">{{ d.title }}</span>
+        {% if lang == "ca" and d.title_ca %}
+          <span class="rows__title" lang="ca">{{ d.title_ca }}</span>
+        {% else %}
+          <span class="rows__title"{% if lang == "ca" %} lang="en"{% endif %}>{{ d.title }}</span>
+        {% endif %}
         {% if d.venue %}
           <span class="rows__desc"><em>{{ d.venue }}</em></span>
-        {% elsif d.excerpt %}
+        {% elsif lang == "ca" and d.excerpt_ca %}
+          <span class="rows__desc" lang="ca">{{ d.excerpt_ca | truncate: 150 }}</span>
+        {% elsif d.excerpt and lang != "ca" %}
           <span class="rows__desc">{{ d.excerpt | strip_html | strip | truncate: 150 }}</span>
         {% endif %}
       </span>
-      <span class="rows__meta">{% if d.pub_type %}<span class="rows__tag">{% case d.pub_type %}{% when "conference" %}Conference{% when "preprint" %}Preprint{% else %}Journal{% endcase %}</span>{% endif %}</span>
+      <span class="rows__meta">{% if d.pub_type %}<span class="rows__tag">{% case d.pub_type %}{% when "conference" %}{{ t.conference }}{% when "preprint" %}{{ t.preprint }}{% else %}{{ t.journal }}{% endcase %}</span>{% endif %}</span>
       <span class="rows__arrow" aria-hidden="true">→</span>
     </a>
   </li>

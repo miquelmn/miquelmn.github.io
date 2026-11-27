@@ -3,21 +3,23 @@
   Usage: {% include course-rows.html courses=list %}
   Links to the local course page when there is one, otherwise to the official UIB page.
 {% endcomment %}
+{% assign lang = page.locale | default: "en" | slice: 0, 2 %}{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
 <ol class="rows rows--courses">
   {% for c in include.courses %}
-  {% if c.page %}{% assign href = c.page | relative_url %}{% else %}{% assign href = c.url %}{% endif %}
+  {% if c.page %}{% if lang == "ca" %}{% assign href = "/ca" | append: c.page | relative_url %}{% else %}{% assign href = c.page | relative_url %}{% endif %}{% else %}{% assign href = c.url %}{% endif %}
+  {% if lang == "ca" %}{% assign cname = c.name_ca | default: c.name %}{% assign cdeg = c.degrees_ca | default: c.degrees %}{% else %}{% assign cname = c.name %}{% assign cdeg = c.degrees %}{% endif %}
   {% assign first_year = c.years | first | slice: 0, 4 %}
   {% assign last_year = c.years | last %}
   <li>
     <a class="rows__link" href="{{ href }}"{% unless c.page %} target="_blank" rel="noopener"{% endunless %}>
       <span class="rows__num">{{ c.code }}</span>
       <span class="rows__main">
-        <span class="rows__title">{{ c.name }}</span>
-        <span class="rows__desc">{{ c.degrees | join: " · " }}</span>
+        <span class="rows__title">{{ cname }}</span>
+        <span class="rows__desc">{{ cdeg | join: " · " }}</span>
       </span>
       <span class="rows__meta">
         <span>{% if c.years.size > 1 %}{{ first_year }}–{{ last_year | slice: 5, 2 }}{% else %}{{ last_year }}{% endif %}</span>
-        <span class="rows__tag">{{ c.level }}</span>
+        <span class="rows__tag">{% if c.level == "Master" %}{{ t.master }}{% else %}{{ t.bachelor }}{% endif %}</span>
       </span>
       <span class="rows__arrow" aria-hidden="true">{% if c.page %}→{% else %}↗{% endif %}</span>
     </a>

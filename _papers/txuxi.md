@@ -8,6 +8,7 @@ authors:
   - "Antoni Jaume-i-Capó"
   - "Gabriel Moyà-Alcover"
 pub_type: journal            # journal, conference or preprint
+topics: [fidelity, ground-truth]   # ids from _data/topics.yml (front page grid + Papers filters)
 venue: "Artificial Intelligence"
 volume: "335"
 pages: "104179"

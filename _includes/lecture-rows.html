@@ -1,6 +1,7 @@
 {% comment %}
   Ruled list of lectures. Usage: {% include lecture-rows.html items=slides %}
 {% endcomment %}
+{% assign lang = page.locale | default: "en" | slice: 0, 2 %}{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
 <ol class="rows">
   {% for item in include.items %}
   <li>
@@ -11,7 +12,7 @@
         {% if item.excerpt %}<span class="rows__desc">{{ item.excerpt | strip_html | strip }}</span>{% endif %}
       </span>
       <span class="rows__meta">
-        <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%-d %b %Y" }}</time>
+        <time datetime="{{ item.date | date_to_xmlschema }}">{% include fdate.html date=item.date %}</time>
         {% if item.pdf %}<span class="rows__tag">PDF</span>{% endif %}
       </span>
       <span class="rows__arrow" aria-hidden="true">→</span>

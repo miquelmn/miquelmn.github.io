@@ -7,10 +7,11 @@
 #   type:    press, online, radio or tv
 #   outlet:  newspaper / station / channel
 #   programme: TV or radio programme (optional)
-#   title:   headline or programme title
+#   title:   headline (original language) or, for our own summaries, the English title
+#   title_ca: Catalan title, shown on the Catalan pages (only for our own summaries)
 #   author:  journalist (optional)
 #   lang:    ca, es or en (optional) — language of the piece
-#   title_lang: language of the title, if different (e.g. an English summary of a Catalan programme)
+#   title_lang: language of `title` if it differs from `lang` (default: en when title_ca is set)
 #   url:     link to the online version (optional)
 #   pdf:     scan of the printed page, in assets/press/ (optional; used when there is no url)
 #   audio:   recording in assets/audio/ (optional) — adds a "Listen" player under the row
@@ -20,7 +21,8 @@
   type: tv
   outlet: "Canal 4"
   programme: "4Directe"
-  title: "Miquel Miró, experto en inteligencia artificial: «El carpintero tendrá más trabajo que el abogado»"
+  title: "“El fuster tendrà més feina que el misser”"
+  title_lang: ca
   lang: es
   url: "https://canal4diario.com/4-directe/2026/11/05/miquel-miro-experto-en-inteligencia-artificial-el-carpintero-tendra-mas-trabajo-que-el-abogado/"
 
@@ -38,11 +40,11 @@
   type: radio
   outlet: "IB3 Ràdio"
   programme: "Téntol"
-  title: "Our new paper on measuring user trust in explainable AI"
-  title_lang: en
+  title: "On our paper about user trust in explainable AI"
+  title_ca: "Sobre el nostre article en la confiança de l'usuari amb la IA"
   lang: ca
   url: "https://ib3.org/tentol"
-  audio: /assets/audio/2026-06-22-tentol.mp3
+  audio: /assets/audio/2026-06-22-tentol.m4a
   duration: 56
 
 - date: 2025-10-09
@@ -50,21 +52,21 @@
   outlet: "IB3 Ràdio"
   programme: "Téntol"
   title: "On the number 1000"
-  title_lang: en
+  title_ca: "Sobre el número 1000"
   lang: ca
   url: "https://ib3.org/tentol"
-  audio: /assets/audio/2025-10-09-tentol.mp3
+  audio: /assets/audio/2025-10-09-tentol.m4a
   duration: 56
 
 - date: 2024-11-12
   type: radio
   outlet: "IB3 Ràdio"
   programme: "Téntol"
-  title: "Presenting my PhD thesis on explainable AI for medical imaging"
-  title_lang: en
+  title: "Presenting my PhD thesis"
+  title_ca: "Presentant la meva tesi"
   lang: ca
   url: "https://ib3.org/tentol"
-  audio: /assets/audio/2024-11-12-tentol.mp3
+  audio: /assets/audio/2024-11-12-tentol.m4a
   duration: 27
 
 - date: 2024-10-12
@@ -87,8 +89,8 @@
   type: radio
   outlet: "RNE"
   programme: "Radiodiari Migdia"
-  title: "Interview on Radio Nacional de España"   # programme name and topic not yet added
-  title_lang: en
+  title: "Interview on Radio Nacional de España"
+  title_ca: "Entrevista a Ràdio Nacional d'Espanya"
   url: "https://rneaudio.rtve.es/a/16123167"
 
 - date: 2024-05-21

@@ -1,0 +1,107 @@
+{% comment %}Front page body, shared by / and /ca/. Text comes from the page front matter and _data/i18n.yml.{% endcomment %}
+{% assign lang = page.locale | default: "en" | slice: 0, 2 %}{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}{% assign pre = t.prefix %}
+{% assign author = site.author %}
+
+<!-- ============ HERO ============ -->
+<section class="home-hero">
+  <div class="home-hero__text">
+    <p class="home-label">{{ page.hero_kicker }}</p>
+    <h1 class="home-hero__name">
+      {% for line in page.hero_lines %}<span>{{ line }}</span>{% endfor %}
+    </h1>
+  </div>
+  {% if author.avatar %}
+  <div class="home-hero__portrait">
+    <img src="{{ author.avatar | relative_url }}" alt="{{ author.name }}">
+  </div>
+  {% endif %}
+</section>
+
+<!-- ============ TOPIC GRID ============ -->
+<section class="topic-grid" aria-label="{{ t.research_topics }}">
+  {% for topic in site.data.topics %}
+  {% assign tp = site.papers | where_exp: "p", "p.topics contains topic.id" %}
+  <a class="topic-cell" href="{{ pre | append: '/papers/' | relative_url }}#{{ topic.id }}">
+    <span class="topic-cell__count">{{ tp.size }}</span>
+    <span class="topic-cell__label">{% if lang == "ca" %}{{ topic.label_ca | default: topic.label }}{% else %}{{ topic.label }}{% endif %}</span>
+    <span class="topic-cell__unit">{% if tp.size == 1 %}{{ t.paper }}{% else %}{{ t.papers_unit }}{% endif %} →</span>
+  </a>
+  {% endfor %}
+</section>
+
+<!-- ============ INTRO ============ -->
+<section class="home-intro">
+  <p class="home-label home-intro__label">{{ t.about }}</p>
+  <div>
+    <p class="home-intro__text">{{ page.intro }}</p>
+    <p class="home-contact">
+      {% for link in author.links %}{% if link.url and link.primary %}
+        <a href="{{ link.url }}"{% unless link.url contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}><i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}</a>
+      {% endif %}{% endfor %}
+      {% if author.cv %}<a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i> CV</a>{% endif %}
+    </p>
+  </div>
+</section>
+
+<!-- ============ PAPERS ============ -->
+<section class="home-section">
+  <header class="home-section__head">
+    <h2>{{ t.papers_title }}</h2>
+    <a class="home-more" href="{{ pre | append: '/papers/' | relative_url }}">{{ t.all_papers }}</a>
+  </header>
+  {% assign papers = site.papers | sort: "date" | reverse %}
+  {% include doc-rows.html items=papers %}
+</section>
+
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+<!-- ============ PAPER CLUB + TEACHING ============ -->
+<section class="home-split">
+  <div class="home-split__col">
+    <header class="home-section__head">
+      <h2>{{ t.paper_club_title }}</h2>
+      <a class="home-more" href="{{ pre | append: '/paper-club/' | relative_url }}">{{ t.all_sessions }}</a>
+    </header>
+    {% assign sessions = site.data.paper_club | sort: "date" %}
+    {% assign today = site.time | date: "%Y-%m-%d" %}
+    {% assign next = nil %}
+    {% for s in sessions %}
+      {% assign d = s.date | date: "%Y-%m-%d" %}
+      {% if d >= today %}{% assign next = s %}{% break %}{% endif %}
+    {% endfor %}
+    {% if next %}
+      {% include paper-club-next.html session=next compact=true %}
+    {% else %}
+      <p class="home-empty">{{ t.no_session }}</p>
+    {% endif %}
+  </div>
+
+  <div class="home-split__col">
+    <header class="home-section__head">
+      <h2>{{ t.teaching_title }}</h2>
+      <a class="home-more" href="{{ pre | append: '/teaching/' | relative_url }}">{{ t.all_teaching }}</a>
+    </header>
+    {% assign current = site.data.courses | where: "current", true %}
+    {% include course-rows.html courses=current %}
+  </div>
+</section>
+
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+<!-- ============ NEWS: own posts + media appearances ============ -->
+{% assign media = site.data.media | sort: "date" | reverse %}
+{% if site.posts.size > 0 or media.size > 0 %}
+<section class="home-section">
+  <header class="home-section__head">
+    <h2>{{ t.news_title }}</h2>
+    <a class="home-more" href="{{ pre | append: '/posts/' | relative_url }}">{{ t.all_news }}</a>
+  </header>
+  {% if site.posts.size > 0 %}
+    {% assign recent = site.posts | slice: 0, 3 %}
+    {% include doc-rows.html items=recent num="date" %}
+  {% endif %}
+  {% if media.size > 0 %}
+    <h3 class="rows-subhead">{{ t.in_the_media }}</h3>
+    {% assign recent_media = media | slice: 0, 3 %}
+    {% include media-rows.html items=recent_media %}
+  {% endif %}
+</section>
+{% endif %}

@@ -1,0 +1,16 @@
+# Research topics. Shown as the grid of squares on the front page and as filters on the
+# Papers page (label_ca on the Catalan version). A paper joins a topic by listing its id in `topics:` in its front matter.
+- id: fidelity
+  label: "Fidelity"
+  label_ca: "Fidelitat"
+- id: ground-truth
+  label: "SAIG"
+  label_ca: "SAIG"
+- id: medical-imaging
+  label: "Medical imaging"
+  label_ca: "Imatge mèdica"
+- id: trust
+  label: "Trust"
+  label_ca: "Confiança"
+# - id: health
+#   label: "Health"

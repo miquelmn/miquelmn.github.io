@@ -8,6 +8,7 @@ authors:
   - "Antoni Jaume-i-Capó"
   - "Gabriel Moyà-Alcover"
 pub_type: preprint            # journal, conference or preprint
+topics: [fidelity, ground-truth]   # ids from _data/topics.yml (front page grid + Papers filters)
 venue: "arXiv preprint"
 arxiv: "2302.05624"
 paper_url: "https://arxiv.org/abs/2302.05624"

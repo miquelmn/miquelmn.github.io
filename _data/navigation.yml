@@ -14,3 +14,14 @@ main:
   #   url: /collection-archive/
   # - title: "Sitemap"
   #   url: /sitemap/
+
+# Catalan version (pages under /ca/)
+main_ca:
+  - title: "Articles"
+    url: /ca/papers/
+  - title: "Notícies"
+    url: /ca/posts/
+  - title: "Docència"
+    url: /ca/teaching/
+  - title: "Club de lectura"
+    url: /ca/paper-club/

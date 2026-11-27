@@ -8,6 +8,7 @@ authors:
   - "Antoni Jaume-i-Capó"
   - "Gabriel Moyà-Alcover"
 pub_type: journal            # journal, conference or preprint
+topics: [fidelity]   # ids from _data/topics.yml (front page grid + Papers filters)
 venue: "Information Processing & Management"
 volume: "62"
 issue: "1"

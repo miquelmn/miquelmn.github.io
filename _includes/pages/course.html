@@ -1,0 +1,23 @@
+{% comment %}
+  Course page details, shared by /teaching/21722/ and /ca/teaching/21722/.
+  Usage: {% include pages/course.html code=21722 course_url="/teaching/21722/" %}
+{% endcomment %}
+{% assign lang = page.locale | default: "en" | slice: 0, 2 %}{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}{% assign pre = t.prefix %}
+{% assign info = site.data.courses | where: "code", include.code | first %}
+{% if info %}
+<dl class="doc-facts course-facts">
+  <div><dt>{{ t.code }}</dt><dd>{{ info.code }}</dd></div>
+  <div><dt>{{ t.level }}</dt><dd>{% if info.level == "Master" %}{{ t.master }}{% else %}{{ t.bachelor }}{% endif %}</dd></div>
+  <div><dt>{{ t.taught_since }}</dt><dd>{{ info.years | first }}</dd></div>
+  <div><dt>{{ t.degrees }}</dt><dd>{% if lang == "ca" %}{{ info.degrees_ca | default: info.degrees | join: " · " }}{% else %}{{ info.degrees | join: " · " }}{% endif %}</dd></div>
+</dl>
+{% endif %}
+
+<p class="course-github-link">
+  {% if page.github_url %}<a href="{{ page.github_url }}" target="_blank" rel="noopener"><i class="fab fa-github"></i> {{ t.course_repo }}</a>{% endif %}
+  {% if page.guide_url %}<a class="course-guide-link" href="{{ page.guide_url }}" target="_blank" rel="noopener">{{ t.teaching_guide }}</a>{% endif %}
+</p>
+
+<h2>{{ t.lectures_title }}</h2>
+{% assign slides = site.teaching | where: "course_url", include.course_url | sort: "date" %}
+{% include lecture-rows.html items=slides %}

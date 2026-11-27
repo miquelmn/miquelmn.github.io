@@ -2,4 +2,16 @@
 
 <!-- insert favicons. use https://realfavicongenerator.net/ -->
 
+{%- comment -%}Language alternates for the English / Catalan versions{%- endcomment -%}
+{%- assign _lang = page.locale | default: "en" | slice: 0, 2 -%}
+{%- if _lang == "ca" -%}{%- assign _en_url = page.url | remove_first: "/ca" -%}{%- assign _ca_url = page.url -%}
+{%- else -%}{%- assign _en_url = page.url -%}{%- assign _ca_url = "/ca" | append: page.url -%}{%- endif -%}
+{%- assign _en_page = site.pages | where: "url", _en_url | first -%}
+{%- assign _ca_page = site.pages | where: "url", _ca_url | first -%}
+{%- if _en_page and _ca_page %}
+<link rel="alternate" hreflang="en" href="{{ _en_url | absolute_url }}">
+<link rel="alternate" hreflang="ca" href="{{ _ca_url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ _en_url | absolute_url }}">
+{%- endif %}
+
 <!-- end custom head snippets -->
