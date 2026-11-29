@@ -14,4 +14,8 @@
 <link rel="alternate" hreflang="x-default" href="{{ _en_url | absolute_url }}">
 {%- endif %}
 
+{%- if page.feature and site[page.feature] != true %}
+<meta name="robots" content="noindex">
+{%- endif %}
+
 <!-- end custom head snippets -->

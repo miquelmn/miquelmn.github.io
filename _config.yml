@@ -111,6 +111,10 @@ analytics:
     anonymize_ip         : # true, false (default)
 
 
+# Features
+paper_club               : false   # Paper Club section: menu entry, front page block and /paper-club/ pages
+topic_grid               : false   # front page grid of research topics with their paper counts
+
 # Site Author
 author:
   name             : "Miquel Miró Nicolau"

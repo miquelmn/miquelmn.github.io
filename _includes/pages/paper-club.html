@@ -1,5 +1,10 @@
-{% comment %}Paper club sessions, shared by /paper-club/ and /ca/paper-club/.{% endcomment %}
+{% comment %}Paper club sessions, shared by /paper-club/ and /ca/paper-club/.
+  Shows only a short note when `paper_club: false` in _config.yml.{% endcomment %}
 {% assign lang = page.locale | default: "en" | slice: 0, 2 %}{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}{% assign pre = t.prefix %}
+{% unless site.paper_club %}
+<p class="paper-club-empty">{{ t.club_paused }}</p>
+{% else %}
+{% if page.intro %}{{ page.intro | markdownify }}{% endif %}
 {% assign sessions = site.data.paper_club | sort: "date" %}
 {% assign today = site.time | date: "%Y-%m-%d" %}
 {% assign upcoming = "" | split: "" %}
@@ -35,3 +40,4 @@
 {% endif %}
 
 </div>
+{% endunless %}

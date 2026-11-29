@@ -17,7 +17,8 @@
   {% endif %}
 </section>
 
-<!-- ============ TOPIC GRID ============ -->
+<!-- ============ TOPIC GRID (if site.topic_grid) ============ -->
+{% if site.topic_grid %}
 <section class="topic-grid" aria-label="{{ t.research_topics }}">
   {% for topic in site.data.topics %}
   {% assign tp = site.papers | where_exp: "p", "p.topics contains topic.id" %}
@@ -28,6 +29,7 @@
   </a>
   {% endfor %}
 </section>
+{% endif %}
 
 <!-- ============ INTRO ============ -->
 <section class="home-intro">
@@ -54,8 +56,9 @@
 </section>
 
 {% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
-<!-- ============ PAPER CLUB + TEACHING ============ -->
-<section class="home-split">
+<!-- ============ PAPER CLUB (if site.paper_club) + TEACHING ============ -->
+<section class="home-split{% unless site.paper_club %} home-split--single{% endunless %}">
+  {% if site.paper_club %}
   <div class="home-split__col">
     <header class="home-section__head">
       <h2>{{ t.paper_club_title }}</h2>
@@ -74,6 +77,7 @@
       <p class="home-empty">{{ t.no_session }}</p>
     {% endif %}
   </div>
+  {% endif %}
 
   <div class="home-split__col">
     <header class="home-section__head">

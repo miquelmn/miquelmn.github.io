@@ -1891,3 +1891,19 @@ input:focus-visible {
   border-left: 3px solid $bw-black;
   padding-left: 0.8em;
 }
+
+
+/* front page without the Paper Club column: Teaching takes the full width */
+.home-split--single {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 701px) {
+  .home-split--single .rows__meta {
+    display: flex;
+  }
+
+  .home-split--single .rows__link {
+    grid-template-columns: 4.5em minmax(0, 1fr) auto 1.5em;
+  }
+}

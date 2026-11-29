@@ -10,6 +10,7 @@ main:
     url: /teaching/
   - title: "Paper Club"
     url: /paper-club/
+    feature: paper_club   # hidden when paper_club is false in _config.yml
   # - title: "Sample Collections"
   #   url: /collection-archive/
   # - title: "Sitemap"
@@ -25,3 +26,4 @@ main_ca:
     url: /ca/teaching/
   - title: "Club de lectura"
     url: /ca/paper-club/
+    feature: paper_club
