@@ -69,6 +69,29 @@
   audio: /assets/audio/2024-11-12-tentol.m4a
   duration: 27
 
+- date: 2026-09-15
+  type: radio
+  outlet: "IB3 Ràdio"
+  programme: "Xiu Xiu"
+  title: "Talking about the AI apocalypse"
+  title_ca: "Parlant de l'apocalipsi de la IA"
+  lang: ca
+  url: "https://ib3.org/xiu-xiu"
+  audio: /assets/audio/2026-02-06-xiu.m4a
+  duration: 19
+
+- date: 2026-02-06
+  type: radio
+  outlet: "IB3 Ràdio"
+  programme: "Xiu Xiu"
+  title: "Moltbook & Openclaw"
+  title_ca: "Moltbook & Openclaw"
+  lang: ca
+  url: "https://ib3.org/xiu-xiu"
+  audio: /assets/audio/2026-09-15-xiu.m4a
+  duration: 19
+
+
 - date: 2024-10-12
   type: press
   outlet: "Ara Balears"
